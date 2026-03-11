@@ -21,4 +21,15 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { sections, pages };
+const photos = defineCollection({
+  type: 'content',
+  schema: z.object({
+    items: z.array(z.object({
+      title: z.string(),
+      photo: z.string().optional(),
+      link: z.string(),
+    })).default([]),
+  }),
+});
+
+export const collections = { sections, pages, photos };

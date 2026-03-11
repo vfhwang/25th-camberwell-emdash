@@ -82,6 +82,29 @@ export default defineConfig({
           { type: 'rich-text', name: 'body', label: 'Body', isBody: true },
         ],
       },
+      {
+        name: 'photos',
+        label: 'Photos',
+        path: 'src/content/photos',
+        format: 'md',
+        match: { include: 'index' },
+        fields: [
+          {
+            type: 'object',
+            name: 'items',
+            label: 'Albums',
+            list: true,
+            ui: {
+              itemProps: (item: { title?: string }) => ({ label: item.title }),
+            },
+            fields: [
+              { type: 'string', name: 'title', label: 'Title', required: true },
+              { type: 'image', name: 'photo', label: 'Cover Photo' },
+              { type: 'string', name: 'link', label: 'External Album URL', required: true },
+            ],
+          },
+        ],
+      },
     ],
   },
 });

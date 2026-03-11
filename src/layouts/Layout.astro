@@ -12,6 +12,7 @@ const hardcodedLinks = [
   { href: '/cubs', label: 'Cubs' },
   { href: '/scouts', label: 'Scouts' },
   { href: '/explorers', label: 'Explorers' },
+  { href: '/photos', label: 'Photos' },
 ];
 const navPages = await getCollection('pages', ({ data }) => data.showInNav === true);
 const dynamicLinks = navPages.map(p => ({ href: `/${p.slug}`, label: p.data.title }));
