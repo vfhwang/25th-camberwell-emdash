@@ -19,8 +19,42 @@ const items = photosEntry?.data.items ?? [];
     .subtitle {
       font-size: 1.1rem;
       color: var(--color-muted);
-      margin-bottom: 2.5rem;
+      margin-bottom: 1.5rem;
     }
+
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--color-border);
+      background: transparent;
+      color: var(--color-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .filter-btn:hover {
+      border-color: currentColor;
+      color: var(--color-text);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--color-text);
+      color: var(--color-bg);
+      border-color: var(--color-text);
+    }
+
+    .filter-btn[data-section="cubs"][aria-pressed="true"]    { background: #7B3F8C; border-color: #7B3F8C; }
+    .filter-btn[data-section="scouts"][aria-pressed="true"]  { background: #2E6E3E; border-color: #2E6E3E; }
+    .filter-btn[data-section="explorers"][aria-pressed="true"] { background: #1A3A6B; border-color: #1A3A6B; }
 
     .grid {
       display: grid;
@@ -80,17 +114,36 @@ const items = photosEntry?.data.items ?? [];
       font-size: 1rem;
       padding: 3rem 0;
     }
+
+    .card[hidden] {
+      display: none;
+    }
   </style>
 
   <h1>Photos</h1>
   <p class="subtitle">Photo albums from 25th Camberwell activities</p>
 
+  {items.length > 0 && (
+    <div class="filters" role="group" aria-label="Filter by section">
+      <button class="filter-btn" data-section="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-section="cubs" aria-pressed="false">Cubs</button>
+      <button class="filter-btn" data-section="scouts" aria-pressed="false">Scouts</button>
+      <button class="filter-btn" data-section="explorers" aria-pressed="false">Explorers</button>
+    </div>
+  )}
+
   {items.length === 0 ? (
     <p class="empty">No albums yet — check back soon.</p>
   ) : (
-    <div class="grid">
+    <div class="grid" id="photo-grid">
       {items.map(item => (
-        <a class="card" href={item.link} target="_blank" rel="noopener noreferrer">
+        <a
+          class="card"
+          href={item.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-sections={item.sections?.join(',') ?? ''}
+        >
           {item.photo ? (
             <img src={item.photo} alt={item.title} loading="lazy" />
           ) : (
@@ -102,3 +155,26 @@ const items = photosEntry?.data.items ?? [];
     </div>
   )}
 </Layout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLAnchorElement>('#photo-grid .card');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const section = btn.dataset.section!;
+
+      buttons.forEach(b => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+
+      cards.forEach(card => {
+        if (section === 'all') {
+          card.hidden = false;
+          return;
+        }
+        const cardSections = card.dataset.sections?.split(',').filter(Boolean) ?? [];
+        card.hidden = cardSections.length > 0 && !cardSections.includes(section);
+      });
+    });
+  });
+</script>

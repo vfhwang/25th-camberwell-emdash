@@ -28,6 +28,7 @@ const photos = defineCollection({
       title: z.string(),
       photo: z.string().optional(),
       link: z.string(),
+      sections: z.array(z.enum(['cubs', 'scouts', 'explorers'])).optional(),
     })).default([]),
   }),
 });

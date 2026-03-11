@@ -101,6 +101,17 @@ export default defineConfig({
               { type: 'string', name: 'title', label: 'Title', required: true },
               { type: 'image', name: 'photo', label: 'Cover Photo' },
               { type: 'string', name: 'link', label: 'External Album URL', required: true },
+              {
+                type: 'string',
+                name: 'sections',
+                label: 'Sections',
+                list: true,
+                options: [
+                  { value: 'cubs', label: 'Cubs' },
+                  { value: 'scouts', label: 'Scouts' },
+                  { value: 'explorers', label: 'Explorers' },
+                ],
+              },
             ],
           },
         ],
