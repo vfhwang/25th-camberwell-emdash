@@ -1,16 +1,21 @@
 ---
+import { getCollection } from 'astro:content';
+
 interface Props {
   title: string;
   description?: string;
 }
 
 const { title, description = '25th Camberwell Scout Group' } = Astro.props;
-const navLinks = [
+const hardcodedLinks = [
   { href: '/', label: 'Home' },
   { href: '/cubs', label: 'Cubs' },
   { href: '/scouts', label: 'Scouts' },
   { href: '/explorers', label: 'Explorers' },
 ];
+const navPages = await getCollection('pages', ({ data }) => data.showInNav === true);
+const dynamicLinks = navPages.map(p => ({ href: `/${p.slug}`, label: p.data.title }));
+const navLinks = [...hardcodedLinks, ...dynamicLinks];
 const currentPath = Astro.url.pathname;
 ---
 

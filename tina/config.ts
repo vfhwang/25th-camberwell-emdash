@@ -71,6 +71,17 @@ export default defineConfig({
           },
         ],
       },
+      {
+        name: 'page',
+        label: 'Pages',
+        path: 'src/content/pages',
+        format: 'md',
+        fields: [
+          { type: 'string', name: 'title', label: 'Title', isTitle: true, required: true },
+          { type: 'boolean', name: 'showInNav', label: 'Show in navigation' },
+          { type: 'rich-text', name: 'body', label: 'Body', isBody: true },
+        ],
+      },
     ],
   },
 });

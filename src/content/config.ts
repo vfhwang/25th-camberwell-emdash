@@ -13,4 +13,12 @@ const sections = defineCollection({
   }),
 });
 
-export const collections = { sections };
+const pages = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    showInNav: z.boolean().default(false),
+  }),
+});
+
+export const collections = { sections, pages };
