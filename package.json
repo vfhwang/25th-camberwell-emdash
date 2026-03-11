@@ -9,11 +9,11 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@tinacms/cli": "^2.1.9",
     "astro": "^4.16.0",
     "tinacms": "^2.0.0"
   },
   "devDependencies": {
-    "@tinacms/cli": "^2.1.9",
     "typescript": "^5.0.0"
   }
 }
