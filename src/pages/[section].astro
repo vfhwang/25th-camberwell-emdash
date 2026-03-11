@@ -1,0 +1,151 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const sections = await getCollection('sections');
+  return sections.map(entry => ({
+    params: { section: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const { title, tagline, ageRange, meetingDay, meetingTime, meetingLocation, contactEmail } = entry.data;
+
+const accentColors: Record<string, string> = {
+  cubs: '#E8A000',
+  scouts: '#009A44',
+  explorers: '#003882',
+};
+const accent = accentColors[entry.slug] ?? '#7413DC';
+---
+
+<Layout title={title} description={tagline}>
+  <style define:vars={{ accent }}>
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      color: var(--color-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: 2.5rem;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .meta-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--color-muted);
+      font-weight: 600;
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Prose */
+    .prose :global(h2) {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 2rem 0 0.5rem;
+    }
+
+    .prose :global(p) {
+      color: #333;
+      margin-bottom: 1rem;
+    }
+
+    .prose :global(ul) {
+      padding-left: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .prose :global(li) {
+      color: #333;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-border);
+      font-size: 0.9rem;
+      color: var(--color-muted);
+    }
+
+    .contact a {
+      color: var(--accent);
+    }
+  </style>
+
+  <span class="eyebrow">{ageRange} years</span>
+  <h1>{title}</h1>
+  {tagline && <p class="tagline">{tagline}</p>}
+
+  {(meetingDay || meetingTime || meetingLocation) && (
+    <div class="meta">
+      {meetingDay && (
+        <div class="meta-item">
+          <span class="meta-label">Day</span>
+          <span class="meta-value">{meetingDay}</span>
+        </div>
+      )}
+      {meetingTime && (
+        <div class="meta-item">
+          <span class="meta-label">Time</span>
+          <span class="meta-value">{meetingTime}</span>
+        </div>
+      )}
+      {meetingLocation && (
+        <div class="meta-item">
+          <span class="meta-label">Location</span>
+          <span class="meta-value">{meetingLocation}</span>
+        </div>
+      )}
+    </div>
+  )}
+
+  <div class="prose">
+    <Content />
+  </div>
+
+  {contactEmail && (
+    <div class="contact">
+      Questions? Email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+    </div>
+  )}
+</Layout>

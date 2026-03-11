@@ -1,0 +1,19 @@
+{
+  "name": "25th-camberwell",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "tinacms dev -c \"astro dev\"",
+    "build": "tinacms build && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^4.16.0",
+    "tinacms": "^2.0.0"
+  },
+  "devDependencies": {
+    "@tinacms/cli": "^2.1.9",
+    "typescript": "^5.0.0"
+  }
+}
