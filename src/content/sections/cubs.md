@@ -1,10 +1,10 @@
 ---
-title: Cubs
+title: Cubs Test
 tagline: Adventure and friendship for 8 to 10½ year olds.
-ageRange: "8 – 10½"
+ageRange: 8 – 10½
 meetingDay: Tuesday
-meetingTime: 6:30pm – 8:00pm
-meetingLocation: St Giles Church Hall, Camberwell
+meetingTime: '6:30pm – 8:00pm'
+meetingLocation: 'St Giles Church Hall, Camberwell'
 contactEmail: cubs@25thcamberwell.org.uk
 ---
 
@@ -12,10 +12,10 @@ Cubs is where young people aged 8 to 10½ get their first taste of Scouting. Wor
 
 ## What we do
 
-- Outdoor adventures and overnight camps
-- Creative and practical badge activities
-- Community action projects
-- Games, campfires, and lots of fun
+* Outdoor adventures and overnight camps
+* Creative and practical badge activities
+* Community action projects
+* Games, campfires, and lots of fun
 
 ## How to join
 
