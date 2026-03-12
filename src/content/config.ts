@@ -24,12 +24,11 @@ const pages = defineCollection({
 const photos = defineCollection({
   type: 'content',
   schema: z.object({
-    items: z.array(z.object({
-      title: z.string(),
-      photo: z.string().optional(),
-      link: z.string(),
-      sections: z.array(z.enum(['cubs', 'scouts', 'explorers'])).optional(),
-    })).default([]),
+    title: z.string(),
+    date: z.string().optional(),
+    photo: z.string().optional(),
+    link: z.string(),
+    sections: z.array(z.enum(['cubs', 'scouts', 'explorers'])).optional(),
   }),
 });
 

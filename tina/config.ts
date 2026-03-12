@@ -84,34 +84,32 @@ export default defineConfig({
       },
       {
         name: 'photos',
-        label: 'Photos',
+        label: 'Photo Albums',
         path: 'src/content/photos',
         format: 'md',
-        match: { include: 'index' },
+        ui: {
+          filename: {
+            readonly: false,
+            slugify: (values: { title?: string }) =>
+              values.title
+                ? values.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
+                : 'album',
+          },
+        },
         fields: [
+          { type: 'string', name: 'title', label: 'Title', isTitle: true, required: true },
+          { type: 'string', name: 'date', label: 'Date (YYYY-MM-DD)' },
+          { type: 'image', name: 'photo', label: 'Cover Photo' },
+          { type: 'string', name: 'link', label: 'External Album URL', required: true },
           {
-            type: 'object',
-            name: 'items',
-            label: 'Albums',
+            type: 'string',
+            name: 'sections',
+            label: 'Sections',
             list: true,
-            ui: {
-              itemProps: (item: { title?: string }) => ({ label: item.title }),
-            },
-            fields: [
-              { type: 'string', name: 'title', label: 'Title', required: true },
-              { type: 'image', name: 'photo', label: 'Cover Photo' },
-              { type: 'string', name: 'link', label: 'External Album URL', required: true },
-              {
-                type: 'string',
-                name: 'sections',
-                label: 'Sections',
-                list: true,
-                options: [
-                  { value: 'cubs', label: 'Cubs' },
-                  { value: 'scouts', label: 'Scouts' },
-                  { value: 'explorers', label: 'Explorers' },
-                ],
-              },
+            options: [
+              { value: 'cubs', label: 'Cubs' },
+              { value: 'scouts', label: 'Scouts' },
+              { value: 'explorers', label: 'Explorers' },
             ],
           },
         ],

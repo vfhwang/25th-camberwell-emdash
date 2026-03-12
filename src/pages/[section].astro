@@ -1,5 +1,5 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 
 export async function getStaticPaths() {
@@ -20,6 +20,17 @@ const accentColors: Record<string, string> = {
   explorers: '#003882',
 };
 const accent = accentColors[entry.slug] ?? '#7413DC';
+
+const allAlbums = await getCollection('photos');
+const sectionAlbums = allAlbums
+  .filter(a => a.data.sections?.includes(entry.slug as 'cubs' | 'scouts' | 'explorers'))
+  .sort((a, b) => {
+    if (!a.data.date && !b.data.date) return 0;
+    if (!a.data.date) return 1;
+    if (!b.data.date) return -1;
+    return b.data.date.localeCompare(a.data.date);
+  })
+  .slice(0, 3);
 ---
 
 <Layout title={title} description={tagline}>
@@ -110,6 +121,90 @@ const accent = accentColors[entry.slug] ?? '#7413DC';
     .contact a {
       color: var(--accent);
     }
+
+    .albums {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .albums-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .albums-heading {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .albums-link {
+      font-size: 0.875rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .albums-link:hover {
+      text-decoration: underline;
+    }
+
+    .albums-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .album-card {
+      display: block;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      text-decoration: none;
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--color-border);
+      transition: box-shadow 0.15s, transform 0.15s;
+    }
+
+    .album-card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .album-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .album-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f0f0;
+      color: var(--color-muted);
+      font-size: 1.5rem;
+    }
+
+    .album-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0.5rem 0.75rem;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
   </style>
 
   <span class="eyebrow">{ageRange} years</span>
@@ -146,6 +241,32 @@ const accent = accentColors[entry.slug] ?? '#7413DC';
   {contactEmail && (
     <div class="contact">
       Questions? Email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+    </div>
+  )}
+
+  {sectionAlbums.length > 0 && (
+    <div class="albums">
+      <div class="albums-header">
+        <span class="albums-heading">Photos</span>
+        <a class="albums-link" href="/photos">See all &rarr;</a>
+      </div>
+      <div class="albums-grid">
+        {sectionAlbums.map(album => (
+          <a
+            class="album-card"
+            href={album.data.link}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {album.data.photo ? (
+              <img src={album.data.photo} alt={album.data.title} loading="lazy" />
+            ) : (
+              <div class="album-placeholder">📷</div>
+            )}
+            <span class="album-label">{album.data.title}</span>
+          </a>
+        ))}
+      </div>
     </div>
   )}
 </Layout>

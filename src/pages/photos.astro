@@ -1,9 +1,14 @@
 ---
-import { getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 
-const photosEntry = await getEntry('photos', 'index');
-const items = photosEntry?.data.items ?? [];
+const allAlbums = await getCollection('photos');
+const items = allAlbums.sort((a, b) => {
+  if (!a.data.date && !b.data.date) return 0;
+  if (!a.data.date) return 1;
+  if (!b.data.date) return -1;
+  return b.data.date.localeCompare(a.data.date);
+});
 ---
 
 <Layout title="Photos">
@@ -139,17 +144,17 @@ const items = photosEntry?.data.items ?? [];
       {items.map(item => (
         <a
           class="card"
-          href={item.link}
+          href={item.data.link}
           target="_blank"
           rel="noopener noreferrer"
-          data-sections={item.sections?.join(',') ?? ''}
+          data-sections={item.data.sections?.join(',') ?? ''}
         >
-          {item.photo ? (
-            <img src={item.photo} alt={item.title} loading="lazy" />
+          {item.data.photo ? (
+            <img src={item.data.photo} alt={item.data.title} loading="lazy" />
           ) : (
             <div class="card-placeholder">📷</div>
           )}
-          <span class="card-label">{item.title}</span>
+          <span class="card-label">{item.data.title}</span>
         </a>
       ))}
     </div>
