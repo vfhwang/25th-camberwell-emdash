@@ -5,6 +5,13 @@ export default defineConfig({
   clientId: process.env.TINA_PUBLIC_CLIENT_ID ?? '',
   token: process.env.TINA_TOKEN ?? '',
 
+  search: {
+    tina: {
+      indexerToken: process.env.TINA_SEARCH_TOKEN,
+      stopwordLanguages: ['eng'],
+    },
+  },
+
   build: {
     outputFolder: 'admin',
     publicFolder: 'public',
@@ -98,7 +105,7 @@ export default defineConfig({
         },
         fields: [
           { type: 'string', name: 'title', label: 'Title', isTitle: true, required: true },
-          { type: 'string', name: 'date', label: 'Date (YYYY-MM-DD)' },
+          { type: 'datetime', name: 'date', label: 'Date', ui: { defaultValue: () => new Date().toISOString() } },
           { type: 'image', name: 'photo', label: 'Cover Photo' },
           { type: 'string', name: 'link', label: 'External Album URL', required: true },
           {
