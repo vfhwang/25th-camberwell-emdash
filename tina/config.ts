@@ -90,8 +90,41 @@ export default defineConfig({
         format: 'md',
         fields: [
           { type: 'string', name: 'title', label: 'Title', isTitle: true, required: true },
-          { type: 'boolean', name: 'showInNav', label: 'Show in navigation' },
+          { type: 'boolean', name: 'showInNav', label: 'Show on homepage' },
           { type: 'rich-text', name: 'body', label: 'Body', isBody: true },
+        ],
+      },
+      {
+        name: 'homepageImages',
+        label: 'Homepage Images',
+        path: 'src/content/homepageImages',
+        format: 'json',
+        ui: {
+          filename: {
+            readonly: false,
+            slugify: (values: { caption?: string }) =>
+              values.caption
+                ? values.caption.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
+                : 'image',
+          },
+        },
+        fields: [
+          { type: 'image', name: 'photo', label: 'Photo' },
+          { type: 'string', name: 'caption', label: 'Caption' },
+          { type: 'number', name: 'order', label: 'Order' },
+        ],
+      },
+      {
+        name: 'homepage',
+        label: 'Homepage',
+        path: 'src/content/homepage',
+        format: 'json',
+        ui: {
+          allowedActions: { create: false, delete: false },
+          router: () => '/',
+        },
+        fields: [
+          { type: 'string', name: 'tagline', label: 'Tagline' },
         ],
       },
       {

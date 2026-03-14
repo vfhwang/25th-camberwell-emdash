@@ -3,107 +3,88 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 
 const sections = [
-  { slug: 'cubs',      title: 'Cubs',      years: 'years 4–5',  color: '#E07800' },
-  { slug: 'scouts',    title: 'Scouts',    years: 'years 6–9',  color: '#008A3C' },
-  { slug: 'explorers', title: 'Explorers', years: 'years 10+',  color: '#1E4FD8' },
+  { slug: 'cubs',      title: 'Cubs',      years: 'years 4–5' },
+  { slug: 'scouts',    title: 'Scouts',    years: 'years 6–9' },
+  { slug: 'explorers', title: 'Explorers', years: 'years 10+' },
 ];
 
-const navPages = await getCollection('pages', ({ data }) => data.showInNav === true);
-navPages.sort((a, b) => a.data.title.localeCompare(b.data.title));
+const homepagePages = await getCollection('pages', ({ data }) => !!data.showInNav);
+homepagePages.sort((a, b) => a.data.title.localeCompare(b.data.title));
 
-const allAlbums = await getCollection('photos');
-const albums = allAlbums.sort((a, b) => {
-  if (!a.data.date && !b.data.date) return 0;
-  if (!a.data.date) return 1;
-  if (!b.data.date) return -1;
-  return b.data.date.localeCompare(a.data.date);
-});
+// Homepage settings (direct JSON import — TinaCMS manages this file)
+import homepageJson from '../content/homepage/index.json';
+const tagline: string = (homepageJson as { tagline?: string }).tagline ?? '';
 
-function formatDate(iso: string) {
-  const d = new Date(iso);
-  return d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
-}
+// Carousel images (TinaCMS-managed JSON files)
+interface CarouselImage { photo?: string; caption?: string; order?: number; }
+const rawImageModules = import.meta.glob<{ default: CarouselImage }>(
+  '../content/homepageImages/*.json',
+  { eager: true }
+);
+const carouselImages: CarouselImage[] = Object.values(rawImageModules)
+  .map(m => m.default)
+  .filter(d => d.photo)
+  .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
 ---
 
 <Layout title="Home">
-  <div class="grid grid-cols-1 md:grid-cols-[1fr_380px] gap-16 items-start">
+  <div class="mt-10 grid grid-cols-1 min-[900px]:grid-cols-[1fr_360px] lg:grid-cols-[1fr_420px] xl:grid-cols-[640px_1fr] gap-8 min-[900px]:gap-16">
 
     <!-- Left column -->
     <div class="max-w-[640px]">
-      <p class="text-muted text-[1rem] mb-8">
-        Providing Scouting for Dulwich College and the surrounding area
-      </p>
+      {tagline && (
+        <p class="text-muted text-[1rem] mb-8">{tagline}</p>
+      )}
 
       <hr class="border-site-border mb-0" />
 
       {sections.map(s => (
         <div>
-          <a href={`/${s.slug}`} class="block py-5 no-underline text-text group">
-            <p class="text-[0.75rem] text-muted mb-1">{s.years}</p>
-            <p class="text-[3rem] md:text-[3.75rem] font-light leading-none tracking-tight group-hover:opacity-70 transition-opacity">
-              {s.title}
-            </p>
+          <a href={`/${s.slug}`} data-section={s.slug} class="flex items-center justify-between min-h-[6.5rem] py-4 no-underline text-text group">
+            <div>
+              <p class="text-[0.75rem] text-muted mb-1 font-mono">{s.years}</p>
+              <p class="link-title text-[2.1rem] md:text-[2.6rem] font-light leading-none tracking-tight transition-colors">
+                {s.title}
+              </p>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="arrow-icon flex-shrink-0 ml-4 text-site-border transition-colors">
+              <path d="M4 10h12M12 5.5 16.5 10 12 14.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </a>
           <hr class="border-site-border" />
         </div>
       ))}
 
-      {navPages.map(page => (
+      {homepagePages.map(page => (
         <div>
-          <a href={`/${page.id}`} class="block py-5 no-underline text-text group">
-            <p class="text-[3rem] md:text-[3.75rem] font-light leading-none tracking-tight group-hover:opacity-70 transition-opacity">
+          <a href={`/${page.id}`} class="flex items-center justify-between min-h-[6.5rem] py-4 no-underline text-text group">
+            <p class="text-[2.1rem] md:text-[2.6rem] font-light leading-none tracking-tight group-hover:opacity-70 transition-opacity">
               {page.data.title}
             </p>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="arrow-icon flex-shrink-0 ml-4 text-site-border group-hover:text-[#9a958e] transition-colors">
+              <path d="M4 10h12M12 5.5 16.5 10 12 14.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </a>
           <hr class="border-site-border" />
         </div>
       ))}
     </div>
 
-    <!-- Right column: photo carousel -->
-    {albums.length > 0 && (
-      <div class="md:sticky md:top-10">
-        <div
-          class="rounded-xl overflow-hidden border border-site-border bg-bg"
-          id="carousel-root"
-          data-total={albums.length}
-          data-current="0"
-        >
-          <div class="relative overflow-hidden">
-            <div id="carousel-track" class="flex transition-transform duration-300 ease-in-out">
-              {albums.map(album => (
-                <div class="min-w-full">
-                  <a href={album.data.link} target="_blank" rel="noopener noreferrer" class="block">
-                    {album.data.photo
-                      ? <img src={album.data.photo} alt={album.data.title} loading="lazy" class="w-full aspect-[4/3] object-cover block" />
-                      : <div class="w-full aspect-[4/3] bg-[#d5d0c8] flex items-center justify-center text-muted text-sm">No image</div>
-                    }
-                  </a>
+    <!-- Right column: carousel, sticky and vertically centred -->
+    {carouselImages.length > 0 && (
+      <div class="w-full min-[900px]:sticky min-[900px]:top-[calc(50vh_-_200px)] min-[900px]:self-start flex justify-center">
+        <div class="swiper photo-swiper">
+          <div class="swiper-wrapper">
+            {carouselImages.map(img => (
+              <div class="swiper-slide">
+                <div class="bg-[#f8f5ef] p-4 pb-3">
+                  <img src={img.photo} alt={img.caption ?? ''} loading="lazy" class="w-full aspect-[4/3] object-cover block" />
+                  <div class="mt-3 text-[0.75rem] text-muted">
+                    <span class="font-mono">{img.caption ?? ''}</span>
+                  </div>
                 </div>
-              ))}
-            </div>
-
-            {albums.length > 1 && (
-              <>
-                <button
-                  id="carousel-prev"
-                  class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-bg/80 border border-site-border text-text text-sm flex items-center justify-center hover:bg-bg transition-colors"
-                  aria-label="Previous photo"
-                >‹</button>
-                <button
-                  id="carousel-next"
-                  class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-bg/80 border border-site-border text-text text-sm flex items-center justify-center hover:bg-bg transition-colors"
-                  aria-label="Next photo"
-                >›</button>
-              </>
-            )}
-          </div>
-
-          <div class="px-4 py-3 flex items-center justify-between text-[0.75rem] text-muted border-t border-site-border">
-            <span id="carousel-date">
-              {albums[0]?.data.date ? formatDate(albums[0].data.date) : ''}
-            </span>
-            <span id="carousel-counter">1 / {albums.length}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -111,31 +92,34 @@ function formatDate(iso: string) {
   </div>
 </Layout>
 
-<script>
-  const root = document.getElementById('carousel-root');
-  const track = document.getElementById('carousel-track') as HTMLElement | null;
-  const prev = document.getElementById('carousel-prev');
-  const next = document.getElementById('carousel-next');
-  const counter = document.getElementById('carousel-counter');
-  const dateEl = document.getElementById('carousel-date');
-
-  if (root && track) {
-    const total = parseInt(root.dataset.total ?? '1');
-    let current = 0;
-
-    const slides = track.querySelectorAll<HTMLElement>('.min-w-full');
-    const dates = Array.from(slides).map(s => {
-      const img = s.querySelector('img');
-      return img?.getAttribute('data-date') ?? '';
-    });
-
-    function goTo(n: number) {
-      current = (n + total) % total;
-      track!.style.transform = `translateX(-${current * 100}%)`;
-      if (counter) counter.textContent = `${current + 1} / ${total}`;
-    }
-
-    prev?.addEventListener('click', () => goTo(current - 1));
-    next?.addEventListener('click', () => goTo(current + 1));
+<style>
+  .photo-swiper {
+    width: 100%;
+    max-width: 410px;
+    cursor: e-resize;
   }
+
+  /* Section hover colours */
+  [data-section="cubs"]:hover .link-title      { color: #2a5c30; }
+  [data-section="scouts"]:hover .link-title    { color: #3d1f60; }
+  [data-section="explorers"]:hover .link-title { color: #132850; }
+
+  [data-section="cubs"]:hover .arrow-icon      { color: #2a5c30; }
+  [data-section="scouts"]:hover .arrow-icon    { color: #3d1f60; }
+  [data-section="explorers"]:hover .arrow-icon { color: #132850; }
+</style>
+
+<script>
+  import Swiper from 'swiper';
+  import { EffectCards } from 'swiper/modules';
+  import 'swiper/css';
+  import 'swiper/css/effect-cards';
+
+  new Swiper('.photo-swiper', {
+    effect: 'cards',
+    modules: [EffectCards],
+    grabCursor: false,
+    loop: true,
+    slideToClickedSlide: true,
+  });
 </script>

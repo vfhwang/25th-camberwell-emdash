@@ -1,6 +1,6 @@
 ---
-title: Info for parents
-showInNav: false
+title: Volunteer with us
+showInNav: true
 ---
 
 We meet every week during term time, unless we're away on a trip. We usually follow Dulwich College term dates, as they sponsor us.
