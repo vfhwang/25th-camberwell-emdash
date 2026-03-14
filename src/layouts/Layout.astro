@@ -18,7 +18,7 @@ const { title, description = '25th Camberwell Scout Group' } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <title>{title} — 25th Camberwell</title>
     <slot name="head" />
   </head>
@@ -32,68 +32,16 @@ const { title, description = '25th Camberwell Scout Group' } = Astro.props;
             25th Camberwell Scouts<br />&amp; Dulwich Explorers
           </p>
         </a>
-
-        <button
-          id="menu-toggle"
-          class="md:hidden mt-2 text-sm text-muted hover:text-text transition-colors"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-        >
-          Menu
-        </button>
       </header>
 
-      <main class="py-10">
+      <main class="pb-10">
         <slot />
       </main>
 
-      <footer class="pb-10 text-sm text-muted border-t border-site-border pt-6">
+      <footer class="max-w-[640px] pb-10 text-sm text-muted border-t border-site-border pt-6 font-mono">
         25th Camberwell Scout Group · Registered Charity
       </footer>
     </div>
-
-    <!-- Full-screen mobile menu -->
-    <div
-      id="mobile-menu"
-      class="fixed inset-0 z-50 bg-bg flex flex-col px-10 py-10 hidden"
-      aria-hidden="true"
-    >
-      <div class="flex items-start justify-between mb-10">
-        <p class="text-[1.5rem] font-semibold leading-tight">
-          25th Camberwell Scouts<br />&amp; Dulwich Explorers
-        </p>
-        <button id="menu-close" class="text-sm text-muted hover:text-text transition-colors">
-          Close
-        </button>
-      </div>
-      <nav class="flex flex-col gap-6">
-        <a href="/cubs" class="text-[1.75rem] font-medium no-underline text-text">Cubs</a>
-        <a href="/scouts" class="text-[1.75rem] font-medium no-underline text-text">Scouts</a>
-        <a href="/explorers" class="text-[1.75rem] font-medium no-underline text-text">Explorers</a>
-      </nav>
-    </div>
-
-    <script>
-      const toggle = document.getElementById('menu-toggle');
-      const close = document.getElementById('menu-close');
-      const menu = document.getElementById('mobile-menu');
-
-      function openMenu() {
-        menu!.classList.remove('hidden');
-        menu!.setAttribute('aria-hidden', 'false');
-        toggle!.setAttribute('aria-expanded', 'true');
-        document.body.style.overflow = 'hidden';
-      }
-      function closeMenu() {
-        menu!.classList.add('hidden');
-        menu!.setAttribute('aria-hidden', 'true');
-        toggle!.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-      }
-
-      toggle!.addEventListener('click', openMenu);
-      close!.addEventListener('click', closeMenu);
-    </script>
 
   </body>
 </html>

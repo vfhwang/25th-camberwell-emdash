@@ -1,6 +1,6 @@
 ---
-title: Info for parents
-showInNav: false
+title: Volunteer with us
+showInNav: true
 ---
 
 ## Meetings

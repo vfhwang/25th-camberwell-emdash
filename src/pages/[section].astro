@@ -32,27 +32,27 @@ const sectionAlbums = allAlbums
   <div data-section={entry.id} class="max-w-[640px]">
     <SectionNav section={entry.id as 'cubs' | 'scouts' | 'explorers'} currentPath={Astro.url.pathname} />
 
-    <div class="mt-8">
-      <h1 class="text-[2rem] font-semibold mb-2">{title}</h1>
+    <div class="mt-12">
+      <h1 class="text-[2rem] font-medium mb-2">{title}</h1>
       {tagline && <p class="text-muted mb-8">{tagline}</p>}
 
       {(meetingDay || meetingTime || meetingLocation) && (
         <div class="flex flex-wrap gap-6 py-5 border-y border-site-border mb-8">
           {meetingDay && (
             <div class="flex flex-col gap-[0.2rem]">
-              <span class="text-[0.7rem] uppercase tracking-wider text-muted font-semibold">Day</span>
+              <span class="text-[0.7rem] uppercase tracking-wider text-muted font-mono">Day</span>
               <span class="text-[0.9rem] font-medium">{meetingDay}</span>
             </div>
           )}
           {meetingTime && (
             <div class="flex flex-col gap-[0.2rem]">
-              <span class="text-[0.7rem] uppercase tracking-wider text-muted font-semibold">Time</span>
+              <span class="text-[0.7rem] uppercase tracking-wider text-muted font-mono">Time</span>
               <span class="text-[0.9rem] font-medium">{meetingTime}</span>
             </div>
           )}
           {meetingLocation && (
             <div class="flex flex-col gap-[0.2rem]">
-              <span class="text-[0.7rem] uppercase tracking-wider text-muted font-semibold">Location</span>
+              <span class="text-[0.7rem] uppercase tracking-wider text-muted font-mono">Location</span>
               <span class="text-[0.9rem] font-medium">{meetingLocation}</span>
             </div>
           )}

@@ -26,22 +26,13 @@ const sectionSlug: SectionSlug | null = (SECTIONS as readonly string[]).includes
 ---
 
 <Layout title={title}>
-  {sectionSlug ? (
-    <div data-section={sectionSlug} class="max-w-[640px]">
-      <SectionNav section={sectionSlug} currentPath={Astro.url.pathname} />
-      <div class="mt-8">
-        <h1 class="text-[2rem] font-semibold mb-6">{title}</h1>
-        <Prose>
-          <Content />
-        </Prose>
-      </div>
-    </div>
-  ) : (
-    <div class="max-w-[640px]">
-      <h1 class="text-[2rem] font-semibold mb-6">{title}</h1>
+  <div data-section={sectionSlug ?? undefined} class="max-w-[640px]">
+    <SectionNav section={sectionSlug} currentPath={Astro.url.pathname} />
+    <div class="mt-12">
+      <h1 class="text-[2rem] font-medium mb-6">{title}</h1>
       <Prose>
         <Content />
       </Prose>
     </div>
-  )}
+  </div>
 </Layout>
