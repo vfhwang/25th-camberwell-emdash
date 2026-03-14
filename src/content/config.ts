@@ -10,6 +10,11 @@ const sections = defineCollection({
     meetingTime: z.string().optional(),
     meetingLocation: z.string().optional(),
     contactEmail: z.string().optional(),
+    showPhotos: z.boolean().optional(),
+    joinImages: z.array(z.object({
+      photo: z.string(),
+      caption: z.string().optional(),
+    })).optional(),
   }),
 });
 

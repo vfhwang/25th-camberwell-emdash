@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, tagline, ageRange, meetingDay, meetingTime, meetingLocation, contactEmail } = entry.data;
+const { title, tagline, ageRange, meetingDay, meetingTime, meetingLocation, contactEmail, joinImages } = entry.data;
 
 const allAlbums = await getCollection('photos');
 const sectionAlbums = allAlbums
@@ -29,11 +29,11 @@ const sectionAlbums = allAlbums
 ---
 
 <Layout title={title} description={tagline}>
-  <div data-section={entry.id} class="max-w-[640px]">
+  <div data-section={entry.id} class="max-w-[780px]">
     <SectionNav section={entry.id as 'cubs' | 'scouts' | 'explorers'} currentPath={Astro.url.pathname} />
 
     <div class="mt-12">
-      <h1 class="text-[2rem] font-medium mb-2">{title}</h1>
+      <h1 class="text-[2rem] font-medium mb-2">Join {title}</h1>
       {tagline && <p class="text-muted mb-8">{tagline}</p>}
 
       {(meetingDay || meetingTime || meetingLocation) && (
@@ -56,6 +56,37 @@ const sectionAlbums = allAlbums
               <span class="text-[0.9rem] font-medium">{meetingLocation}</span>
             </div>
           )}
+        </div>
+      )}
+
+      {joinImages && joinImages.length > 0 && (
+        <div class="mb-8">
+          <div class="swiper join-swiper">
+            <div class="swiper-wrapper">
+              {joinImages.map(img => (
+                <div class="swiper-slide">
+                  <div class="bg-[#f8f5ef] p-4 pb-3">
+                    <img src={img.photo} alt={img.caption ?? ''} loading="lazy" class="w-full aspect-[4/3] object-cover block" />
+                    {img.caption && (
+                      <p class="mt-2 text-[0.75rem] text-muted font-mono">{img.caption}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 mt-3">
+            <button class="join-prev" aria-label="Previous photo">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M12 4.5 7.5 10 12 15.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="join-next" aria-label="Next photo">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M8 4.5 12.5 10 8 15.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
         </div>
       )}
 
@@ -97,3 +128,42 @@ const sectionAlbums = allAlbums
     </div>
   </div>
 </Layout>
+
+<style>
+  .join-swiper {
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .join-prev,
+  .join-next {
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    color: var(--color-muted);
+    transition: color 0.15s;
+  }
+
+  .join-prev:hover,
+  .join-next:hover {
+    color: var(--color-text);
+  }
+</style>
+
+<script>
+  import Swiper from 'swiper';
+  import { EffectCards } from 'swiper/modules';
+  import 'swiper/css';
+  import 'swiper/css/effect-cards';
+
+  const swiper = new Swiper('.join-swiper', {
+    effect: 'cards',
+    modules: [EffectCards],
+    grabCursor: false,
+    loop: false,
+  });
+
+  document.querySelector('.join-prev')?.addEventListener('click', () => swiper.slidePrev());
+  document.querySelector('.join-next')?.addEventListener('click', () => swiper.slideNext());
+</script>

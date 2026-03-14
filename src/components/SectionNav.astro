@@ -26,22 +26,43 @@ if (section) {
     ...(sectionEntry?.data.showPhotos ? [{ href: `/${section}/photos`, label: 'Photos' }] : []),
   ];
 }
+
+const navPages = await getCollection('pages', ({ data }) => !!data.showInNav);
+navPages.sort((a, b) => a.data.title.localeCompare(b.data.title));
 ---
 
 <nav class="mt-8 mb-0">
-  <!-- Section switcher: Cubs  Scouts  Explorers -->
-  <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-[1rem] md:text-[1.4rem] mb-6">
-    {ALL_SECTIONS.map((s) => (
-      <a
-        href={`/${s}`}
-        class:list={[
-          'no-underline transition-colors',
-          s === section ? 'text-text font-medium' : 'text-[#b8b2aa] hover:text-text'
-        ]}
-      >
-        {SECTION_LABELS[s]}
-      </a>
-    ))}
+  <!-- Section switcher row with showInNav pages on the right -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-y-2 border-b border-site-border pb-4 mb-4">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-[1rem] md:text-[1.4rem]">
+      {ALL_SECTIONS.map((s) => (
+        <a
+          href={`/${s}`}
+          class:list={[
+            'no-underline transition-colors',
+            s === section ? 'text-text font-medium' : 'text-[#b8b2aa] hover:text-text'
+          ]}
+        >
+          {SECTION_LABELS[s]}
+        </a>
+      ))}
+    </div>
+
+    {navPages.length > 0 && (
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-[1rem] md:text-[1.4rem]">
+        {navPages.map((page) => (
+          <a
+            href={`/${page.id}`}
+            class:list={[
+              'no-underline transition-colors',
+              currentPath === `/${page.id}` ? 'text-text font-medium' : 'text-[#b8b2aa] hover:text-text'
+            ]}
+          >
+            {page.data.title}
+          </a>
+        ))}
+      </div>
+    )}
   </div>
 
   {subTabs.length > 0 && (

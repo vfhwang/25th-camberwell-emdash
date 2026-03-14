@@ -177,10 +177,12 @@
   --font-mono: 'DM Mono', 'Courier New', monospace;
 }
 
-/* Per-section dynamic accent colour */
-[data-section="cubs"]       { --accent: #2a5c30; }
-[data-section="scouts"]     { --accent: #3d1f60; }
-[data-section="explorers"]  { --accent: #132850; }
+/* Per-section colours */
+[data-section="cubs"]      { --accent: #2a5c30; color: #2a5c30; --prose-color: #2a5c30; --prose-heading-color: #2a5c30; }
+[data-section="scouts"]    { --accent: #3d1f60; color: #3d1f60; --prose-color: #3d1f60; --prose-heading-color: #3d1f60; }
+[data-section="explorers"] { --accent: #132850; color: #132850; --prose-color: #132850; --prose-heading-color: #132850; }
+/* Muted text stays neutral regardless of section */
+[data-section] .text-muted { color: var(--color-muted); }
 
 /* Photos page filter button pressed states */
 .filter-btn[aria-pressed="true"]                           { background: #1a1816; border-color: #1a1816; color: #ede8dc; }

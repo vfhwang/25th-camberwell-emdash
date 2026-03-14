@@ -76,6 +76,16 @@ export default defineConfig({
             label: 'Show Photos page',
           },
           {
+            type: 'object',
+            name: 'joinImages',
+            label: 'Join Page Images',
+            list: true,
+            fields: [
+              { type: 'image', name: 'photo', label: 'Photo' },
+              { type: 'string', name: 'caption', label: 'Caption' },
+            ],
+          },
+          {
             type: 'rich-text',
             name: 'body',
             label: 'Body',
