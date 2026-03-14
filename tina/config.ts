@@ -71,6 +71,11 @@ export default defineConfig({
             label: 'Contact Email',
           },
           {
+            type: 'boolean',
+            name: 'showPhotos',
+            label: 'Show Photos page',
+          },
+          {
             type: 'rich-text',
             name: 'body',
             label: 'Body',

@@ -1,59 +1,47 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import Prose from '../components/starwind/prose/Prose.astro';
+import SectionNav from '../components/SectionNav.astro';
+
+const SECTIONS = ['cubs', 'scouts', 'explorers'] as const;
+type SectionSlug = typeof SECTIONS[number];
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
   return pages.map(entry => ({
-    params: { page: entry.slug },
+    params: { page: entry.id },
     props: { entry },
   }));
 }
 
 const { entry } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 const { title } = entry.data;
+
+const idPrefix = entry.id.split('/')[0];
+const sectionSlug: SectionSlug | null = (SECTIONS as readonly string[]).includes(idPrefix)
+  ? (idPrefix as SectionSlug)
+  : null;
 ---
 
 <Layout title={title}>
-  <style>
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.1;
-      margin-bottom: 2rem;
-    }
-
-    .prose :global(h2) {
-      font-size: 1rem;
-      font-weight: 600;
-      margin: 2rem 0 0.5rem;
-    }
-
-    .prose :global(p) {
-      color: #333;
-      margin-bottom: 1rem;
-    }
-
-    .prose :global(ul) {
-      padding-left: 1.25rem;
-      margin-bottom: 1rem;
-    }
-
-    .prose :global(li) {
-      color: #333;
-      margin-bottom: 0.25rem;
-    }
-
-    .prose :global(a) {
-      color: var(--color-accent);
-      text-decoration: underline;
-    }
-  </style>
-
-  <h1>{title}</h1>
-  <div class="prose">
-    <Content />
-  </div>
+  {sectionSlug ? (
+    <div data-section={sectionSlug} class="max-w-[640px]">
+      <SectionNav section={sectionSlug} currentPath={Astro.url.pathname} />
+      <div class="mt-8">
+        <h1 class="text-[2rem] font-semibold mb-6">{title}</h1>
+        <Prose>
+          <Content />
+        </Prose>
+      </div>
+    </div>
+  ) : (
+    <div class="max-w-[640px]">
+      <h1 class="text-[2rem] font-semibold mb-6">{title}</h1>
+      <Prose>
+        <Content />
+      </Prose>
+    </div>
+  )}
 </Layout>

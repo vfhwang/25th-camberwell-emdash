@@ -1,6 +1,6 @@
 ---
 title: Info for parents
-showInNav: true
+showInNav: false
 ---
 
 ## Meetings
@@ -30,9 +30,11 @@ We take photos during trips and activities, which we or Dulwich College (our spo
 
 Every section is run by volunteers, and we couldn’t operate without the support we receive from parents. We most often need help with:
 
-* Support at meetings
-* Driving vans (especially for our larger summer trips!)
-* If you can help with any of the above, or anything else, drop us an email at [scouts@dulwich.org.uk](mailto:scouts@dulwich.org.uk) or talk to your section leader after a meeting.
+Support at meetings
+
+Driving vans (especially for our larger summer trips!)
+
+If you can help with any of the above, or anything else, drop us an email at [scouts@dulwich.org.uk](mailto:scouts@dulwich.org.uk) or talk to your section leader after a meeting.
 
 ## Uniform
 
