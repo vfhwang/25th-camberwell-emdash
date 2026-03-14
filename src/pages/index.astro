@@ -73,18 +73,32 @@ const carouselImages: CarouselImage[] = Object.values(rawImageModules)
     <!-- Right column: carousel, sticky and vertically centred -->
     {carouselImages.length > 0 && (
       <div class="w-full min-[900px]:sticky min-[900px]:top-[calc(50vh_-_200px)] min-[900px]:self-start flex justify-center">
-        <div class="swiper photo-swiper">
-          <div class="swiper-wrapper">
-            {carouselImages.map(img => (
-              <div class="swiper-slide">
-                <div class="bg-[#f8f5ef] p-4 pb-3">
-                  <img src={img.photo} alt={img.caption ?? ''} loading="lazy" class="w-full aspect-[4/3] object-cover block" />
-                  <div class="mt-3 text-[0.75rem] text-muted">
-                    <span class="font-mono">{img.caption ?? ''}</span>
+        <div class="w-full max-w-[410px]">
+          <div class="swiper photo-swiper">
+            <div class="swiper-wrapper">
+              {carouselImages.map(img => (
+                <div class="swiper-slide">
+                  <div class="bg-[#f8f5ef] p-4 pb-3">
+                    <img src={img.photo} alt={img.caption ?? ''} loading="lazy" class="w-full aspect-[4/3] object-cover block" />
+                    <div class="mt-3 text-[0.75rem] text-muted">
+                      <span class="font-mono">{img.caption ?? ''}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 mt-3">
+            <button class="carousel-prev" aria-label="Previous photo">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M12 4.5 7.5 10 12 15.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="carousel-next" aria-label="Next photo">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M8 4.5 12.5 10 8 15.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
           </div>
         </div>
       </div>
@@ -95,8 +109,21 @@ const carouselImages: CarouselImage[] = Object.values(rawImageModules)
 <style>
   .photo-swiper {
     width: 100%;
-    max-width: 410px;
-    cursor: e-resize;
+  }
+
+  .carousel-prev,
+  .carousel-next {
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    color: var(--color-muted);
+    transition: color 0.15s;
+  }
+
+  .carousel-prev:hover,
+  .carousel-next:hover {
+    color: var(--color-text);
   }
 
   /* Section hover colours */
@@ -115,11 +142,13 @@ const carouselImages: CarouselImage[] = Object.values(rawImageModules)
   import 'swiper/css';
   import 'swiper/css/effect-cards';
 
-  new Swiper('.photo-swiper', {
+  const swiper = new Swiper('.photo-swiper', {
     effect: 'cards',
     modules: [EffectCards],
     grabCursor: false,
-    loop: true,
-    slideToClickedSlide: true,
+    loop: false,
   });
+
+  document.querySelector('.carousel-prev')?.addEventListener('click', () => swiper.slidePrev());
+  document.querySelector('.carousel-next')?.addEventListener('click', () => swiper.slideNext());
 </script>

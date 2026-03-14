@@ -26,7 +26,7 @@ const sectionSlug: SectionSlug | null = (SECTIONS as readonly string[]).includes
 ---
 
 <Layout title={title}>
-  <div data-section={sectionSlug ?? undefined} class="max-w-[640px]">
+  <div data-section={sectionSlug ?? undefined} class="max-w-[780px]">
     <SectionNav section={sectionSlug} currentPath={Astro.url.pathname} />
     <div class="mt-12">
       <h1 class="text-[2rem] font-medium mb-6">{title}</h1>
