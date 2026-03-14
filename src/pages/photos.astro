@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import Button from '../components/starwind/button/Button.astro';
 
 const allAlbums = await getCollection('photos');
 const items = allAlbums.sort((a, b) => {
@@ -12,149 +13,37 @@ const items = allAlbums.sort((a, b) => {
 ---
 
 <Layout title="Photos">
-  <style>
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.1;
-      margin-bottom: 0.5rem;
-    }
-
-    .subtitle {
-      font-size: 1.1rem;
-      color: var(--color-muted);
-      margin-bottom: 1.5rem;
-    }
-
-    .filters {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 2rem;
-    }
-
-    .filter-btn {
-      padding: 0.4rem 1rem;
-      border-radius: 999px;
-      border: 1px solid var(--color-border);
-      background: transparent;
-      color: var(--color-muted);
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
-    }
-
-    .filter-btn:hover {
-      border-color: currentColor;
-      color: var(--color-text);
-    }
-
-    .filter-btn[aria-pressed="true"] {
-      background: var(--color-text);
-      color: var(--color-bg);
-      border-color: var(--color-text);
-    }
-
-    .filter-btn[data-section="cubs"][aria-pressed="true"]    { background: #7B3F8C; border-color: #7B3F8C; }
-    .filter-btn[data-section="scouts"][aria-pressed="true"]  { background: #2E6E3E; border-color: #2E6E3E; }
-    .filter-btn[data-section="explorers"][aria-pressed="true"] { background: #1A3A6B; border-color: #1A3A6B; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .card {
-      display: block;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--color-border);
-      text-decoration: none;
-      transition: box-shadow 0.15s, transform 0.15s;
-      position: relative;
-      aspect-ratio: 4 / 3;
-      background: var(--color-border);
-    }
-
-    .card:hover {
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-      transform: translateY(-2px);
-    }
-
-    .card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f0f0f0;
-      color: var(--color-muted);
-      font-size: 2rem;
-    }
-
-    .card-label {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 0.75rem 1rem;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
-      color: #fff;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .empty {
-      color: var(--color-muted);
-      font-size: 1rem;
-      padding: 3rem 0;
-    }
-
-    .card[hidden] {
-      display: none;
-    }
-  </style>
-
-  <h1>Photos</h1>
-  <p class="subtitle">Photo albums from 25th Camberwell activities</p>
+  <meta name="robots" content="noindex" slot="head" />
+  <h1 class="text-[2.5rem] font-bold tracking-tighter leading-tight mb-2">Photos</h1>
+  <p class="text-[1.1rem] text-muted mb-6">Photo albums from 25th Camberwell activities</p>
 
   {items.length > 0 && (
-    <div class="filters" role="group" aria-label="Filter by section">
-      <button class="filter-btn" data-section="all" aria-pressed="true">All</button>
-      <button class="filter-btn" data-section="cubs" aria-pressed="false">Cubs</button>
-      <button class="filter-btn" data-section="scouts" aria-pressed="false">Scouts</button>
-      <button class="filter-btn" data-section="explorers" aria-pressed="false">Explorers</button>
+    <div class="flex gap-2 flex-wrap mb-8" role="group" aria-label="Filter by section">
+      <Button variant="outline" size="sm" class="rounded-full filter-btn" data-section="all" aria-pressed="true">All</Button>
+      <Button variant="outline" size="sm" class="rounded-full filter-btn" data-section="cubs" aria-pressed="false">Cubs</Button>
+      <Button variant="outline" size="sm" class="rounded-full filter-btn" data-section="scouts" aria-pressed="false">Scouts</Button>
+      <Button variant="outline" size="sm" class="rounded-full filter-btn" data-section="explorers" aria-pressed="false">Explorers</Button>
     </div>
   )}
 
   {items.length === 0 ? (
-    <p class="empty">No albums yet — check back soon.</p>
+    <p class="text-muted py-12">No albums yet — check back soon.</p>
   ) : (
-    <div class="grid" id="photo-grid">
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5" id="photo-grid">
       {items.map(item => (
         <a
-          class="card"
+          class="block rounded-lg overflow-hidden border border-site-border relative aspect-[4/3] bg-site-border transition hover:shadow-lg hover:-translate-y-0.5 no-underline card"
           href={item.data.link}
           target="_blank"
           rel="noopener noreferrer"
           data-sections={item.data.sections?.join(',') ?? ''}
         >
           {item.data.photo ? (
-            <img src={item.data.photo} alt={item.data.title} loading="lazy" />
+            <img src={item.data.photo} alt={item.data.title} loading="lazy" class="w-full h-full object-cover block" />
           ) : (
-            <div class="card-placeholder">📷</div>
+            <div class="w-full h-full flex items-center justify-center bg-[#f0f0f0] text-muted text-3xl">📷</div>
           )}
-          <span class="card-label">{item.data.title}</span>
+          <span class="absolute inset-x-0 bottom-0 px-4 py-3 bg-gradient-to-t from-black/65 to-transparent text-white text-[0.9rem] font-semibold">{item.data.title}</span>
         </a>
       ))}
     </div>

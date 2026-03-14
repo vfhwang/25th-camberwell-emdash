@@ -1,5 +1,5 @@
 ---
-title: Cubs Test
+title: Cubs
 tagline: Adventure and friendship for 8 to 10½ year olds.
 ageRange: 8 – 10½
 meetingDay: Tuesday

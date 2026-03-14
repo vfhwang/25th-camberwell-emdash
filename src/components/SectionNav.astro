@@ -1,0 +1,62 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+
+interface Props {
+  section: 'cubs' | 'scouts' | 'explorers';
+  currentPath: string;
+}
+
+const { section, currentPath } = Astro.props;
+
+const SECTION_LABELS: Record<string, string> = { cubs: 'Cubs', scouts: 'Scouts', explorers: 'Explorers' };
+const ALL_SECTIONS = ['cubs', 'scouts', 'explorers'] as const;
+
+const [subPages, sectionEntry, navPages] = await Promise.all([
+  getCollection('pages', ({ id }) => id.startsWith(`${section}/`)),
+  getEntry('sections', section),
+  getCollection('pages', ({ data }) => data.showInNav === true),
+]);
+subPages.sort((a, b) => a.data.title.localeCompare(b.data.title));
+navPages.sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+const subTabs = [
+  { href: `/${section}`, label: 'Join' },
+  ...subPages.map(p => ({ href: `/${p.id}`, label: p.data.title })),
+  ...navPages.map(p => ({ href: `/${p.id}`, label: p.data.title })),
+  ...(sectionEntry?.data.showPhotos ? [{ href: `/${section}/photos`, label: 'Photos' }] : []),
+];
+---
+
+<nav class="mt-6 mb-0">
+  <!-- Section switcher: Cubs  Scouts  Explorers -->
+  <div class="flex flex-wrap items-center gap-5 text-[1rem] mb-1">
+    {ALL_SECTIONS.map((s) => (
+      <a
+        href={`/${s}`}
+        class:list={[
+          'no-underline transition-colors',
+          s === section ? 'text-text font-medium' : 'text-muted hover:text-text'
+        ]}
+      >
+        {SECTION_LABELS[s]}
+      </a>
+    ))}
+  </div>
+
+  <!-- Sub-page nav: Join  Sub-pages  showInNav pages -->
+  <div class="flex flex-wrap items-center gap-5 text-[1rem] mb-5">
+    {subTabs.map((tab) => (
+      <a
+        href={tab.href}
+        class:list={[
+          'no-underline transition-colors',
+          currentPath === tab.href ? 'text-text font-medium' : 'text-muted hover:text-text'
+        ]}
+      >
+        {tab.label}
+      </a>
+    ))}
+  </div>
+
+  <hr class="border-site-border" />
+</nav>

@@ -1,100 +1,141 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 
 const sections = [
-  {
-    slug: 'cubs',
-    title: 'Cubs',
-    ageRange: '8 – 10½',
-    color: '#E8A000',
-  },
-  {
-    slug: 'scouts',
-    title: 'Scouts',
-    ageRange: '10½ – 14',
-    color: '#009A44',
-  },
-  {
-    slug: 'explorers',
-    title: 'Explorers',
-    ageRange: '14 – 18',
-    color: '#003882',
-  },
+  { slug: 'cubs',      title: 'Cubs',      years: 'years 4–5',  color: '#E07800' },
+  { slug: 'scouts',    title: 'Scouts',    years: 'years 6–9',  color: '#008A3C' },
+  { slug: 'explorers', title: 'Explorers', years: 'years 10+',  color: '#1E4FD8' },
 ];
+
+const navPages = await getCollection('pages', ({ data }) => data.showInNav === true);
+navPages.sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+const allAlbums = await getCollection('photos');
+const albums = allAlbums.sort((a, b) => {
+  if (!a.data.date && !b.data.date) return 0;
+  if (!a.data.date) return 1;
+  if (!b.data.date) return -1;
+  return b.data.date.localeCompare(a.data.date);
+});
+
+function formatDate(iso: string) {
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+}
 ---
 
 <Layout title="Home">
-  <style>
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.5rem;
-    }
+  <div class="grid grid-cols-1 md:grid-cols-[1fr_380px] gap-16 items-start">
 
-    .intro {
-      color: var(--color-muted);
-      font-size: 1.05rem;
-      max-width: 480px;
-      margin-bottom: 3rem;
-    }
+    <!-- Left column -->
+    <div class="max-w-[640px]">
+      <p class="text-muted text-[1rem] mb-8">
+        Providing Scouting for Dulwich College and the surrounding area
+      </p>
 
-    .sections {
-      display: grid;
-      gap: 1px;
-      border: 1px solid var(--color-border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
+      <hr class="border-site-border mb-0" />
 
-    .section-card {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 1.25rem 1.5rem;
-      background: #fff;
-      transition: background 0.1s;
-    }
+      {sections.map(s => (
+        <div>
+          <a href={`/${s.slug}`} class="block py-5 no-underline text-text group">
+            <p class="text-[0.75rem] text-muted mb-1">{s.years}</p>
+            <p class="text-[3rem] md:text-[3.75rem] font-light leading-none tracking-tight group-hover:opacity-70 transition-opacity">
+              {s.title}
+            </p>
+          </a>
+          <hr class="border-site-border" />
+        </div>
+      ))}
 
-    .section-card:hover {
-      background: #fafafa;
-    }
+      {navPages.map(page => (
+        <div>
+          <a href={`/${page.id}`} class="block py-5 no-underline text-text group">
+            <p class="text-[3rem] md:text-[3.75rem] font-light leading-none tracking-tight group-hover:opacity-70 transition-opacity">
+              {page.data.title}
+            </p>
+          </a>
+          <hr class="border-site-border" />
+        </div>
+      ))}
+    </div>
 
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    <!-- Right column: photo carousel -->
+    {albums.length > 0 && (
+      <div class="md:sticky md:top-10">
+        <div
+          class="rounded-xl overflow-hidden border border-site-border bg-bg"
+          id="carousel-root"
+          data-total={albums.length}
+          data-current="0"
+        >
+          <div class="relative overflow-hidden">
+            <div id="carousel-track" class="flex transition-transform duration-300 ease-in-out">
+              {albums.map(album => (
+                <div class="min-w-full">
+                  <a href={album.data.link} target="_blank" rel="noopener noreferrer" class="block">
+                    {album.data.photo
+                      ? <img src={album.data.photo} alt={album.data.title} loading="lazy" class="w-full aspect-[4/3] object-cover block" />
+                      : <div class="w-full aspect-[4/3] bg-[#d5d0c8] flex items-center justify-center text-muted text-sm">No image</div>
+                    }
+                  </a>
+                </div>
+              ))}
+            </div>
 
-    .section-card h2 {
-      font-size: 1rem;
-      font-weight: 600;
-      flex: 1;
-    }
+            {albums.length > 1 && (
+              <>
+                <button
+                  id="carousel-prev"
+                  class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-bg/80 border border-site-border text-text text-sm flex items-center justify-center hover:bg-bg transition-colors"
+                  aria-label="Previous photo"
+                >‹</button>
+                <button
+                  id="carousel-next"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-bg/80 border border-site-border text-text text-sm flex items-center justify-center hover:bg-bg transition-colors"
+                  aria-label="Next photo"
+                >›</button>
+              </>
+            )}
+          </div>
 
-    .age {
-      font-size: 0.85rem;
-      color: var(--color-muted);
-    }
-
-    .arrow {
-      color: var(--color-border);
-      font-size: 1rem;
-    }
-  </style>
-
-  <h1>25th Camberwell Scout Group</h1>
-  <p class="intro">Scouting for young people aged 8 to 18 in Camberwell, south London.</p>
-
-  <div class="sections">
-    {sections.map(s => (
-      <a href={`/${s.slug}`} class="section-card">
-        <span class="dot" style={`background: ${s.color}`}></span>
-        <h2>{s.title}</h2>
-        <span class="age">{s.ageRange} years</span>
-        <span class="arrow">→</span>
-      </a>
-    ))}
+          <div class="px-4 py-3 flex items-center justify-between text-[0.75rem] text-muted border-t border-site-border">
+            <span id="carousel-date">
+              {albums[0]?.data.date ? formatDate(albums[0].data.date) : ''}
+            </span>
+            <span id="carousel-counter">1 / {albums.length}</span>
+          </div>
+        </div>
+      </div>
+    )}
   </div>
 </Layout>
+
+<script>
+  const root = document.getElementById('carousel-root');
+  const track = document.getElementById('carousel-track') as HTMLElement | null;
+  const prev = document.getElementById('carousel-prev');
+  const next = document.getElementById('carousel-next');
+  const counter = document.getElementById('carousel-counter');
+  const dateEl = document.getElementById('carousel-date');
+
+  if (root && track) {
+    const total = parseInt(root.dataset.total ?? '1');
+    let current = 0;
+
+    const slides = track.querySelectorAll<HTMLElement>('.min-w-full');
+    const dates = Array.from(slides).map(s => {
+      const img = s.querySelector('img');
+      return img?.getAttribute('data-date') ?? '';
+    });
+
+    function goTo(n: number) {
+      current = (n + total) % total;
+      track!.style.transform = `translateX(-${current * 100}%)`;
+      if (counter) counter.textContent = `${current + 1} / ${total}`;
+    }
+
+    prev?.addEventListener('click', () => goTo(current - 1));
+    next?.addEventListener('click', () => goTo(current + 1));
+  }
+</script>

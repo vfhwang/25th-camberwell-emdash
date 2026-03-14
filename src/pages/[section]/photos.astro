@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import SectionNav from '../../components/SectionNav.astro';
+
+const SECTIONS = ['cubs', 'scouts', 'explorers'] as const;
+type SectionSlug = typeof SECTIONS[number];
+
+export async function getStaticPaths() {
+  const sections = await getCollection('sections');
+  return sections
+    .filter(s => s.data.showPhotos)
+    .map(s => ({ params: { section: s.id } }));
+}
+
+const { section } = Astro.params as { section: SectionSlug };
+
+const allAlbums = await getCollection('photos');
+const items = allAlbums
+  .filter(a => a.data.sections?.includes(section))
+  .sort((a, b) => {
+    if (!a.data.date && !b.data.date) return 0;
+    if (!a.data.date) return 1;
+    if (!b.data.date) return -1;
+    return b.data.date.localeCompare(a.data.date);
+  });
+---
+
+<Layout title="Photos">
+  <div data-section={section}>
+    <SectionNav section={section} currentPath={Astro.url.pathname} />
+    <h1 class="text-[2.5rem] font-bold tracking-tighter leading-tight mb-8">Photos</h1>
+
+    {items.length === 0 ? (
+      <p class="text-muted py-12">No albums yet — check back soon.</p>
+    ) : (
+      <div class="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5">
+        {items.map(item => (
+          <a
+            class="block rounded-lg overflow-hidden border border-site-border relative aspect-[4/3] bg-site-border transition hover:shadow-lg hover:-translate-y-0.5 no-underline"
+            href={item.data.link}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {item.data.photo ? (
+              <img src={item.data.photo} alt={item.data.title} loading="lazy" class="w-full h-full object-cover block" />
+            ) : (
+              <div class="w-full h-full flex items-center justify-center bg-[#f0f0f0] text-muted text-3xl">📷</div>
+            )}
+            <span class="absolute inset-x-0 bottom-0 px-4 py-3 bg-gradient-to-t from-black/65 to-transparent text-white text-[0.9rem] font-semibold">{item.data.title}</span>
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+</Layout>
