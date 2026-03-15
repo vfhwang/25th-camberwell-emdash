@@ -4,6 +4,8 @@ tagline: Years 4 – 5
 meetingDay: Tuesday
 meetingTime: '4:30pm – 6:00pm'
 meetingLocation: 'Trevor Bailey Sports Ground, SE21'
+showPhotos: false
+showContactForm: true
 _template: joinPage
 ---
 
