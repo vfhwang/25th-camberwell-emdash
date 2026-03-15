@@ -3,6 +3,8 @@ title: Volunteer with us
 showInNav: true
 ---
 
+## Meetings
+
 We meet every week during term time, unless we're away on a trip. We usually follow Dulwich College term dates, as they sponsor us.
 
 Unless we say otherwise, we meet at the Trevor Bailey Sports Ground. Press the ‘Scouts’ doorbell, go in the main door, turn right — Scout HQ is upstairs.
@@ -34,7 +36,7 @@ Driving vans (especially for our larger summer trips!)
 
 If you can help with any of the above, or anything else, drop us an email at [scouts@dulwich.org.uk](mailto:scouts@dulwich.org.uk) or talk to your section leader after a meeting.
 
-Uniform
+## Uniform
 
 Cubs: Uniform green sweatshirt, navy activity bottoms, group scarf and woggle
 
@@ -52,41 +54,37 @@ Most trips need full uniform for arrival and departure.
 
 Second-hand uniform: We have a lot available for £3 an item. Just ask at a meeting.
 
-Online Scout Manager (OSM)
+## Online Scout Manager (OSM)
 
 We use a system called OSM to help run the group. It reduces paperwork and helps us follow GDPR. You’ll get a sign-up link before your first term. If you have more than one child, you’ll need to click the link for each child to activate their profiles.
 
 With OSM, you can:
 
-Let us know if you’ll miss a meeting
+* Let us know if you’ll miss a meeting
+* Provide contact details
+* Add medical and dietary info (write “None” if not needed)
+* Sign up and pay for trips and activities
+* Track badge progress
 
-Provide contact details
+## Payments
 
-Add medical and dietary info (write “None” if not needed)
-
-Sign up and pay for trips and activities
-
-Track badge progress
-
-Payments
-
-Subscriptions
+### Subscriptions
 
 Membership costs £150 per year for all sections. This covers Scout Association fees, weekly meetings, and other running costs. We’ll ask for payment in early November if your child decides to join.
 
 Need help with costs? See below — we’re here to support.
 
-Gift Aid
+### Gift Aid
 
 If you’re a UK taxpayer, please tick the Gift Aid box in OSM. It makes a massive difference to our income, helps keep our costs down for everyone and only takes a minute. Thanks!
 
-Trips
+## Trips
 
 Trips are run at cost, based on how many sign up.
 
 Once confirmed in OSM, payment is due — and we can’t cancel the payment unless someone else takes the place. Once payment has been taken we cannot issue refunds.
 
-Financial Support
+### Financial Support
 
 We don’t want money to stop anyone joining in.
 
@@ -94,10 +92,10 @@ We have a fund to help with trip or membership costs — no forms, just a chat.
 
 To ask about support, email [scouts@dulwich.org.uk](mailto:scouts@dulwich.org.uk) or speak to your child’s leader in confidence.
 
-Who We Are
+## Who We Are
 
 We’re a mix of parents of current or former scouts, ex-scouts from the group, and sometimes both! We host an annual Meet The Leaders event in early October as an opportunity to get to know your section leaders.
 
-Got a question?
+## Got a question?
 
 Drop us an email at [scouts@dulwich.org.uk](mailto:scouts@dulwich.org.uk) and we’ll be more than happy to help.
