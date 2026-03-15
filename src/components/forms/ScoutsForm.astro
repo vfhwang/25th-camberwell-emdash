@@ -1,0 +1,156 @@
+---
+---
+
+<section class="mt-10">
+  <h2 class="text-[1.1rem] font-medium mb-6">Get in touch</h2>
+  <form
+    data-netlify="true"
+    name="contact-scouts"
+    method="POST"
+    data-netlify-honeypot="bot-field"
+  >
+    <input type="hidden" name="form-name" value="contact-scouts" />
+    <p class="hidden">
+      <label>Don't fill this out: <input name="bot-field" /></label>
+    </p>
+
+    <div class="space-y-5">
+      <fieldset>
+        <legend class="font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-2">Child's school year <span aria-hidden="true">*</span></legend>
+        <div class="space-y-2">
+          {['Year 4 or below', 'Year 5', 'Year 6', 'Year 7', 'Year 8', 'Year 9 or above'].map((year) => (
+            <label class="flex items-center gap-2 text-[0.95rem] cursor-pointer">
+              <input type="radio" name="child_school_year" value={year} required class="accent-[#1c1a16]" />
+              {year}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="scouts_child_first_name">
+            Child's first name <span aria-hidden="true">*</span>
+          </label>
+          <input
+            type="text"
+            id="scouts_child_first_name"
+            name="child_first_name"
+            required
+            class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+          />
+        </div>
+        <div>
+          <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="scouts_child_last_name">
+            Child's last name <span aria-hidden="true">*</span>
+          </label>
+          <input
+            type="text"
+            id="scouts_child_last_name"
+            name="child_last_name"
+            required
+            class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="scouts_child_dob">
+          Child's date of birth <span aria-hidden="true">*</span>
+        </label>
+        <input
+          type="date"
+          id="scouts_child_dob"
+          name="child_dob"
+          required
+          class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+        />
+      </div>
+
+      <div>
+        <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="scouts_school">
+          School <span aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="scouts_school"
+          name="school"
+          required
+          class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+        />
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="scouts_parent_first_name">
+            Your first name <span aria-hidden="true">*</span>
+          </label>
+          <input
+            type="text"
+            id="scouts_parent_first_name"
+            name="parent_first_name"
+            required
+            class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+          />
+        </div>
+        <div>
+          <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="scouts_parent_last_name">
+            Your last name <span aria-hidden="true">*</span>
+          </label>
+          <input
+            type="text"
+            id="scouts_parent_last_name"
+            name="parent_last_name"
+            required
+            class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="scouts_email">
+          Your email <span aria-hidden="true">*</span>
+        </label>
+        <input
+          type="email"
+          id="scouts_email"
+          name="email"
+          required
+          class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+        />
+      </div>
+
+      <div>
+        <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="scouts_phone">
+          Your phone number <span aria-hidden="true">*</span>
+        </label>
+        <input
+          type="tel"
+          id="scouts_phone"
+          name="phone"
+          required
+          class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+        />
+      </div>
+
+      <div>
+        <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="scouts_notes">
+          Anything else we should know
+        </label>
+        <textarea
+          id="scouts_notes"
+          name="notes"
+          rows="4"
+          class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text resize-y"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-[#1c1a16] text-white font-mono text-[0.8rem] uppercase tracking-wider px-6 py-3 hover:opacity-90 transition-opacity"
+      >
+        Send message
+      </button>
+    </div>
+  </form>
+</section>

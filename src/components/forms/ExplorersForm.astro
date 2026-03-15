@@ -1,0 +1,144 @@
+---
+---
+
+<section class="mt-10">
+  <h2 class="text-[1.1rem] font-medium mb-6">Get in touch</h2>
+  <form
+    data-netlify="true"
+    name="contact-explorers"
+    method="POST"
+    data-netlify-honeypot="bot-field"
+  >
+    <input type="hidden" name="form-name" value="contact-explorers" />
+    <p class="hidden">
+      <label>Don't fill this out: <input name="bot-field" /></label>
+    </p>
+
+    <div class="space-y-5">
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="explorers_first_name">
+            Young person's first name <span aria-hidden="true">*</span>
+          </label>
+          <input
+            type="text"
+            id="explorers_first_name"
+            name="young_person_first_name"
+            required
+            class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+          />
+        </div>
+        <div>
+          <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="explorers_last_name">
+            Young person's last name <span aria-hidden="true">*</span>
+          </label>
+          <input
+            type="text"
+            id="explorers_last_name"
+            name="young_person_last_name"
+            required
+            class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="explorers_dob">
+          Young person's date of birth <span aria-hidden="true">*</span>
+        </label>
+        <input
+          type="date"
+          id="explorers_dob"
+          name="dob"
+          required
+          class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+        />
+      </div>
+
+      <div>
+        <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="explorers_school">
+          School <span aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="explorers_school"
+          name="school"
+          required
+          class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+        />
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="explorers_parent_first_name">
+            Parent's first name <span aria-hidden="true">*</span>
+          </label>
+          <input
+            type="text"
+            id="explorers_parent_first_name"
+            name="parent_first_name"
+            required
+            class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+          />
+        </div>
+        <div>
+          <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="explorers_parent_last_name">
+            Parent's last name <span aria-hidden="true">*</span>
+          </label>
+          <input
+            type="text"
+            id="explorers_parent_last_name"
+            name="parent_last_name"
+            required
+            class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="explorers_email">
+          Parent's email <span aria-hidden="true">*</span>
+        </label>
+        <input
+          type="email"
+          id="explorers_email"
+          name="email"
+          required
+          class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+        />
+      </div>
+
+      <div>
+        <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="explorers_phone">
+          Parent's phone number <span aria-hidden="true">*</span>
+        </label>
+        <input
+          type="tel"
+          id="explorers_phone"
+          name="phone"
+          required
+          class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+        />
+      </div>
+
+      <div>
+        <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="explorers_notes">
+          Anything else we should know
+        </label>
+        <textarea
+          id="explorers_notes"
+          name="notes"
+          rows="4"
+          class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text resize-y"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-[#1c1a16] text-white font-mono text-[0.8rem] uppercase tracking-wider px-6 py-3 hover:opacity-90 transition-opacity"
+      >
+        Send message
+      </button>
+    </div>
+  </form>
+</section>

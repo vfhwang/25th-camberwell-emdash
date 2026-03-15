@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Prose from '../components/starwind/prose/Prose.astro';
 import SectionNav from '../components/SectionNav.astro';
+import VolunteerForm from '../components/forms/VolunteerForm.astro';
 
 const SECTIONS = ['cubs', 'scouts', 'explorers'] as const;
 type SectionSlug = typeof SECTIONS[number];
@@ -32,7 +33,7 @@ export async function getStaticPaths() {
 
 const { entry, sectionSlug } = Astro.props;
 const { Content, headings } = await render(entry);
-const { title, tableOfContents } = entry.data;
+const { title, tableOfContents, showContactForm } = entry.data;
 const tocHeadings = tableOfContents ? headings.filter(h => h.depth >= 1 && h.depth <= 3) : [];
 ---
 
@@ -60,6 +61,8 @@ const tocHeadings = tableOfContents ? headings.filter(h => h.depth >= 1 && h.dep
       <Prose>
         <Content />
       </Prose>
+
+      {showContactForm && <VolunteerForm />}
     </div>
   </div>
 </Layout>

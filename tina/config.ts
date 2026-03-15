@@ -53,6 +53,7 @@ export default defineConfig({
                 { type: 'string' as const, name: 'meetingTime', label: 'Meeting Time' },
                 { type: 'string' as const, name: 'meetingLocation', label: 'Meeting Location' },
                 { type: 'boolean' as const, name: 'showPhotos', label: 'Show Photos page' },
+                { type: 'boolean' as const, name: 'showContactForm', label: 'Show contact form' },
                 {
                   type: 'object' as const,
                   name: 'joinImages',
@@ -72,6 +73,7 @@ export default defineConfig({
               fields: [
                 { type: 'string' as const, name: 'title', label: 'Title', isTitle: true, required: true },
                 { type: 'boolean' as const, name: 'tableOfContents', label: 'Table of contents' },
+                { type: 'boolean' as const, name: 'showContactForm', label: 'Show contact form' },
                 { type: 'rich-text' as const, name: 'body', label: 'Body', isBody: true },
               ],
             },
@@ -95,6 +97,7 @@ export default defineConfig({
         fields: [
           { type: 'string', name: 'title', label: 'Title', isTitle: true, required: true },
           { type: 'boolean', name: 'showInNav', label: 'Show on homepage' },
+          { type: 'boolean', name: 'showContactForm', label: 'Show contact form' },
           { type: 'rich-text', name: 'body', label: 'Body', isBody: true },
         ],
       },

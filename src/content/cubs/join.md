@@ -1,10 +1,11 @@
 ---
-_template: joinPage
 title: Cubs
 tagline: Adventure and friendship for 8 to 10½ year olds.
 meetingDay: Tuesday
 meetingTime: '6:30pm – 8:00pm'
 meetingLocation: 'St Giles Church Hall, Camberwell'
+showContactForm: true
+_template: joinPage
 ---
 
 Cubs is where young people aged 8 to 10½ get their first taste of Scouting. Working in small teams called Sixes, Cubs earn badges, go on trips, and take on challenges that build confidence and friendships.

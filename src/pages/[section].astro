@@ -3,6 +3,9 @@ import { getEntry, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Prose from '../components/starwind/prose/Prose.astro';
 import SectionNav from '../components/SectionNav.astro';
+import CubsForm from '../components/forms/CubsForm.astro';
+import ScoutsForm from '../components/forms/ScoutsForm.astro';
+import ExplorersForm from '../components/forms/ExplorersForm.astro';
 
 export async function getStaticPaths() {
   const SECTIONS = ['cubs', 'scouts', 'explorers'] as const;
@@ -14,7 +17,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, tagline, meetingDay, meetingTime, meetingLocation, joinImages } = entry.data;
+const { title, tagline, meetingDay, meetingTime, meetingLocation, joinImages, showContactForm } = entry.data;
 
 ---
 
@@ -85,6 +88,9 @@ const { title, tagline, meetingDay, meetingTime, meetingLocation, joinImages } =
         <Content />
       </Prose>
 
+      {showContactForm && Astro.params.section === 'cubs' && <CubsForm />}
+      {showContactForm && Astro.params.section === 'scouts' && <ScoutsForm />}
+      {showContactForm && Astro.params.section === 'explorers' && <ExplorersForm />}
 
     </div>
   </div>

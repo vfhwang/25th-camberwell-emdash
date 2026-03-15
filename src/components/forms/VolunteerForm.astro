@@ -1,0 +1,65 @@
+---
+---
+
+<section class="mt-10">
+  <h2 class="text-[1.1rem] font-medium mb-6">Get in touch</h2>
+  <form
+    data-netlify="true"
+    name="contact-volunteer"
+    method="POST"
+    data-netlify-honeypot="bot-field"
+  >
+    <input type="hidden" name="form-name" value="contact-volunteer" />
+    <p class="hidden">
+      <label>Don't fill this out: <input name="bot-field" /></label>
+    </p>
+
+    <div class="space-y-5">
+      <div>
+        <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="volunteer_name">
+          Name <span aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="volunteer_name"
+          name="name"
+          required
+          class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+        />
+      </div>
+
+      <div>
+        <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="volunteer_email">
+          Email <span aria-hidden="true">*</span>
+        </label>
+        <input
+          type="email"
+          id="volunteer_email"
+          name="email"
+          required
+          class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+        />
+      </div>
+
+      <div>
+        <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="volunteer_message">
+          Message <span aria-hidden="true">*</span>
+        </label>
+        <textarea
+          id="volunteer_message"
+          name="message"
+          rows="5"
+          required
+          class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text resize-y"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-[#1c1a16] text-white font-mono text-[0.8rem] uppercase tracking-wider px-6 py-3 hover:opacity-90 transition-opacity"
+      >
+        Send message
+      </button>
+    </div>
+  </form>
+</section>
