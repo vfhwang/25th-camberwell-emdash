@@ -3,8 +3,8 @@ title: Scouts
 tagline: Years 6 – 9
 meetingDay: Friday
 meetingTime: '7:00pm – 9:00pm'
-meetingLocation: 'St Giles Church Hall, Camberwell'
-showPhotos: true
+meetingLocation: 'Trevor Bailey Sports Ground, SE21'
+showPhotos: false
 joinImages:
   - photo: /images/1c170a_eed3c3c3748a401bafda04b47099fb14~mv2.jpg
     caption: Xyz
