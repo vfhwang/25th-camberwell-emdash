@@ -1,22 +1,16 @@
 ---
 title: Cubs
-tagline: Adventure and friendship for 8 to 10½ year olds.
+tagline: Years 4 – 5
 meetingDay: Tuesday
-meetingTime: '6:30pm – 8:00pm'
-meetingLocation: 'St Giles Church Hall, Camberwell'
-showContactForm: true
+meetingTime: '4:30pm – 6:00pm'
+meetingLocation: 'Trevor Bailey Sports Ground, SE21'
 _template: joinPage
 ---
 
-Cubs is where young people aged 8 to 10½ get their first taste of Scouting. Working in small teams called Sixes, Cubs earn badges, go on trips, and take on challenges that build confidence and friendships.
+Cubs is all about trying new things, having fun with friends, and learning skills for life.
 
-## What we do
+A meeting might involve cooking your own snacks, building dens, playing wide games, learning how to use a map, or getting creative with crafts. We also run exciting camps and sleepovers during the year, giving Cubs the chance to explore the outdoors and enjoy adventures away from home.
 
-* Outdoor adventures and overnight camps
-* Creative and practical badge activities
-* Community action projects
-* Games, campfires, and lots of fun
+Whilst we are sponsored by Dulwich College with the aim of providing Scouting activities for pupils, we are keen to offer places to non-Dulwich pupils where we can. Please note that our camps and activities generally work around Dulwich College term dates, which may not align with other schools.
 
-## How to join
-
-Places are limited. Email us to go on the waiting list or ask any questions.
+We meet on Tuesdays in term-time from 4:30pm to 6:00pm.

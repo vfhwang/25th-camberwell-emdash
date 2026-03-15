@@ -1,25 +1,20 @@
 ---
-_template: joinPage
 title: Scouts
-tagline: Challenge and adventure for 10½ to 14 year olds.
-meetingDay: Wednesday
+tagline: Years 6 – 9
+meetingDay: Friday
 meetingTime: '7:00pm – 9:00pm'
-meetingLocation: 'St Giles Church Hall, Camberwell'
-showPhotos: true
+meetingLocation: 'Trevor Bailey Sports Ground, SE21'
+showPhotos: false
 joinImages:
   - photo: /images/1c170a_eed3c3c3748a401bafda04b47099fb14~mv2.jpg
     caption: Xyz
+_template: joinPage
 ---
 
-Scouts gives young people aged 10½ to 14 the skills and confidence to navigate real challenges. From cooking over a fire to hiking in the hills, Scouts earn a wide range of badges across skills, activity, and community.
+We are currently full. Sign up for our waiting list below. 
 
-## What we do
+Scouts is about going on adventures, mastering skills for life and making new friends. A meeting might involve cooking on an open fire, building a catapult, directing a film or navigating a hike. We run a range of camps every year, culminating in our traditional 10 day Summer Camp. 
 
-* Hiking, camping, and expeditions
-* First aid, navigation, and survival skills
-* Community service and leadership projects
-* The Duke of Edinburgh Award
+Whilst we are sponsored by Dulwich College with the aim of providing Scouting activities for pupils, we are keen to offer places to non Dulwich pupils where we can. Please note that our camps and activities generally work around Dulwich College term dates, which may not align with other schools.
 
-## How to join
-
-Email us to find out about current availability and our next open evening.
+We meet on Fridays in term-time from 5pm to 7pm. 
