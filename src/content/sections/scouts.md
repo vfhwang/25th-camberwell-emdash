@@ -9,6 +9,7 @@ contactEmail: scouts@25thcamberwell.org.uk
 showPhotos: true
 joinImages:
   - photo: /images/1c170a_eed3c3c3748a401bafda04b47099fb14~mv2.jpg
+    caption: Xyz
 ---
 
 Scouts gives young people aged 10½ to 14 the skills and confidence to navigate real challenges. From cooking over a fire to hiking in the hills, Scouts earn a wide range of badges across skills, activity, and community.

@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { section = null, currentPath } = Astro.props;
+const path = currentPath.replace(/\/$/, '') || '/';
 
 const SECTION_LABELS: Record<string, string> = { cubs: 'Cubs', scouts: 'Scouts', explorers: 'Explorers' };
 const ALL_SECTIONS = ['cubs', 'scouts', 'explorers'] as const;
@@ -40,7 +41,7 @@ navPages.sort((a, b) => a.data.title.localeCompare(b.data.title));
           href={`/${s}`}
           class:list={[
             'no-underline transition-colors',
-            s === section ? 'text-text font-medium' : 'text-[#b8b2aa] hover:text-text'
+            s === section ? 'text-text font-medium' : 'text-[#9a968f] hover:text-text'
           ]}
         >
           {SECTION_LABELS[s]}
@@ -55,7 +56,7 @@ navPages.sort((a, b) => a.data.title.localeCompare(b.data.title));
             href={`/${page.id}`}
             class:list={[
               'no-underline transition-colors',
-              currentPath === `/${page.id}` ? 'text-text font-medium' : 'text-[#b8b2aa] hover:text-text'
+              path === `/${page.id}` ? 'text-text font-medium' : 'text-[#9a968f] hover:text-text'
             ]}
           >
             {page.data.title}
@@ -72,7 +73,7 @@ navPages.sort((a, b) => a.data.title.localeCompare(b.data.title));
           href={tab.href}
           class:list={[
             'no-underline transition-colors',
-            currentPath === tab.href ? 'text-text font-medium' : 'text-[#b8b2aa] hover:text-text'
+            path === tab.href ? 'text-text font-medium' : 'text-[#9a968f] hover:text-text'
           ]}
         >
           {tab.label}

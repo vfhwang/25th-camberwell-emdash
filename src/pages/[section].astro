@@ -16,16 +16,6 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, tagline, ageRange, meetingDay, meetingTime, meetingLocation, contactEmail, joinImages } = entry.data;
 
-const allAlbums = await getCollection('photos');
-const sectionAlbums = allAlbums
-  .filter(a => a.data.sections?.includes(entry.id as 'cubs' | 'scouts' | 'explorers'))
-  .sort((a, b) => {
-    if (!a.data.date && !b.data.date) return 0;
-    if (!a.data.date) return 1;
-    if (!b.data.date) return -1;
-    return b.data.date.localeCompare(a.data.date);
-  })
-  .slice(0, 3);
 ---
 
 <Layout title={title} description={tagline}>
@@ -61,32 +51,34 @@ const sectionAlbums = allAlbums
 
       {joinImages && joinImages.length > 0 && (
         <div class="mb-8">
-          <div class="swiper join-swiper">
+          <div class="swiper join-swiper overflow-hidden">
             <div class="swiper-wrapper">
               {joinImages.map(img => (
                 <div class="swiper-slide">
-                  <div class="bg-[#f8f5ef] p-4 pb-3">
-                    <img src={img.photo} alt={img.caption ?? ''} loading="lazy" class="w-full aspect-[4/3] object-cover block" />
-                    {img.caption && (
-                      <p class="mt-2 text-[0.75rem] text-muted font-mono">{img.caption}</p>
-                    )}
+                  <div class="aspect-[16/9] w-full">
+                    <img src={img.photo} alt={img.caption ?? ''} loading="lazy" class="w-full h-full object-cover block" />
                   </div>
+                  {img.caption && (
+                    <p class="mt-2 text-[0.75rem] text-muted font-mono">{img.caption}</p>
+                  )}
                 </div>
               ))}
             </div>
           </div>
-          <div class="flex justify-end gap-2 mt-3">
-            <button class="join-prev" aria-label="Previous photo">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M12 4.5 7.5 10 12 15.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <button class="join-next" aria-label="Next photo">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M8 4.5 12.5 10 8 15.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-          </div>
+          {joinImages.length > 1 && (
+            <div class="flex justify-end gap-2 mt-3">
+              <button class="join-prev" aria-label="Previous photo">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M12 4.5 7.5 10 12 15.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="join-next" aria-label="Next photo">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M8 4.5 12.5 10 8 15.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          )}
         </div>
       )}
 
@@ -100,31 +92,6 @@ const sectionAlbums = allAlbums
         </div>
       )}
 
-      {sectionAlbums.length > 0 && (
-        <div class="mt-10 pt-6 border-t border-site-border">
-          <div class="flex items-baseline justify-between mb-4">
-            <span class="text-sm font-semibold uppercase tracking-wider text-muted">Photos</span>
-            <a class="text-sm text-[color:var(--accent)] hover:underline no-underline" href="/photos">See all &rarr;</a>
-          </div>
-          <div class="grid grid-cols-3 gap-3">
-            {sectionAlbums.map(album => (
-              <a
-                class="block rounded-lg overflow-hidden border border-site-border relative aspect-[4/3] bg-site-border transition hover:shadow-md hover:-translate-y-px no-underline"
-                href={album.data.link}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {album.data.photo ? (
-                  <img src={album.data.photo} alt={album.data.title} loading="lazy" class="w-full h-full object-cover block" />
-                ) : (
-                  <div class="w-full h-full flex items-center justify-center bg-[#d5d0c8] text-muted text-2xl">📷</div>
-                )}
-                <span class="absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-black/65 to-transparent text-white text-[0.8rem] font-semibold">{album.data.title}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   </div>
 </Layout>
@@ -132,7 +99,6 @@ const sectionAlbums = allAlbums
 <style>
   .join-swiper {
     width: 100%;
-    max-width: 480px;
   }
 
   .join-prev,
@@ -153,13 +119,9 @@ const sectionAlbums = allAlbums
 
 <script>
   import Swiper from 'swiper';
-  import { EffectCards } from 'swiper/modules';
   import 'swiper/css';
-  import 'swiper/css/effect-cards';
 
   const swiper = new Swiper('.join-swiper', {
-    effect: 'cards',
-    modules: [EffectCards],
     grabCursor: false,
     loop: false,
   });
