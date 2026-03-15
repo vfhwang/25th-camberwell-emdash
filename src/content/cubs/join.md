@@ -14,7 +14,3 @@ A meeting might involve cooking your own snacks, building dens, playing wide gam
 Whilst we are sponsored by Dulwich College with the aim of providing Scouting activities for pupils, we are keen to offer places to non-Dulwich pupils where we can. Please note that our camps and activities generally work around Dulwich College term dates, which may not align with other schools.
 
 We meet on Tuesdays in term-time from 4:30pm to 6:00pm.
-
-You can reach us at cubs\@dulwich.org.uk with any questions – we look forward to welcoming you!
-
-We have a few spaces left for September 2025. Register below and we'll be in touch soon. 
