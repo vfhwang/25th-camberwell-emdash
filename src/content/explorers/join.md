@@ -8,15 +8,8 @@ showPhotos: true
 _template: joinPage
 ---
 
-Explorer Scouts are 14 to 18 year olds who plan and run their own programme. Explorers take on high-adventure activities, international expeditions, and leadership roles — including supporting younger sections as Young Leaders.
+We meet most Tuesdays from 6:30pm to 8:30pm during term time. 
 
-## What we do
+If you are looking to join from a local Scout Group, please ask your current Scout Leaders to share your OSM profile with "Dulwich Explorers" and we can then send you over full details.
 
-* Expeditions and international trips
-* The Duke of Edinburgh Award (Silver and Gold)
-* Young Leader scheme
-* Self-planned activities and challenges
-
-## How to join
-
-Explorers are mostly young people who have come through Scouts. Get in touch if you're new to Scouting and interested in joining.
+If you are not currently a member of Scouts and would like to get involved simply complete the form below and we'll be in touch with more details.
