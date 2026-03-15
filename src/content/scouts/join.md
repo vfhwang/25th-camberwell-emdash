@@ -1,4 +1,5 @@
 ---
+_template: joinPage
 title: Scouts
 tagline: Challenge and adventure for 10½ to 14 year olds.
 ageRange: 10½ – 14

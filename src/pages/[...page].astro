@@ -8,21 +8,31 @@ const SECTIONS = ['cubs', 'scouts', 'explorers'] as const;
 type SectionSlug = typeof SECTIONS[number];
 
 export async function getStaticPaths() {
-  const pages = await getCollection('pages');
-  return pages.map(entry => ({
-    params: { page: entry.id },
-    props: { entry },
-  }));
+  const [pages, cubs, scouts, explorers] = await Promise.all([
+    getCollection('pages'),
+    getCollection('cubs'),
+    getCollection('scouts'),
+    getCollection('explorers'),
+  ]);
+
+  const sectionSubPages = [
+    ...cubs.filter(e => e.id !== 'join').map(e => ({ entry: e, section: 'cubs' as SectionSlug, page: `cubs/${e.id}` })),
+    ...scouts.filter(e => e.id !== 'join').map(e => ({ entry: e, section: 'scouts' as SectionSlug, page: `scouts/${e.id}` })),
+    ...explorers.filter(e => e.id !== 'join').map(e => ({ entry: e, section: 'explorers' as SectionSlug, page: `explorers/${e.id}` })),
+  ];
+
+  return [
+    ...pages.map(e => ({ params: { page: e.id }, props: { entry: e, sectionSlug: null as SectionSlug | null } })),
+    ...sectionSubPages.map(({ entry, section, page }) => ({
+      params: { page },
+      props: { entry, sectionSlug: section as SectionSlug | null },
+    })),
+  ];
 }
 
-const { entry } = Astro.props;
+const { entry, sectionSlug } = Astro.props;
 const { Content } = await render(entry);
 const { title } = entry.data;
-
-const idPrefix = entry.id.split('/')[0];
-const sectionSlug: SectionSlug | null = (SECTIONS as readonly string[]).includes(idPrefix)
-  ? (idPrefix as SectionSlug)
-  : null;
 ---
 
 <Layout title={title}>

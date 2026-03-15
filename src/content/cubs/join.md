@@ -1,4 +1,5 @@
 ---
+_template: joinPage
 title: Cubs
 tagline: Adventure and friendship for 8 to 10½ year olds.
 ageRange: 8 – 10½

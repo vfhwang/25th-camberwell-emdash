@@ -1,4 +1,5 @@
 ---
+_template: subPage
 title: About Cubs
 showInNav: false
 ---
