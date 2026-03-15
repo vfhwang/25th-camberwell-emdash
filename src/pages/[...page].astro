@@ -31,8 +31,9 @@ export async function getStaticPaths() {
 }
 
 const { entry, sectionSlug } = Astro.props;
-const { Content } = await render(entry);
-const { title } = entry.data;
+const { Content, headings } = await render(entry);
+const { title, tableOfContents } = entry.data;
+const tocHeadings = tableOfContents ? headings.filter(h => h.depth >= 1 && h.depth <= 3) : [];
 ---
 
 <Layout title={title}>
@@ -40,6 +41,22 @@ const { title } = entry.data;
     <SectionNav section={sectionSlug} currentPath={Astro.url.pathname} />
     <div class="mt-12">
       <h1 class="text-[2rem] font-medium mb-6">{title}</h1>
+      {tocHeadings.length > 0 && (
+        <nav class="mb-8 pl-1">
+          <ul class="space-y-1.5">
+            {tocHeadings.map(h => (
+              <li style={h.depth === 2 ? 'padding-left: 1rem' : h.depth === 3 ? 'padding-left: 2rem' : ''}>
+                <a href={`#${h.slug}`} class="flex items-center gap-1.5 no-underline text-[0.875rem] text-[#9a968f] hover:text-text transition-colors">
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+                    <polyline points="3,2 7,5 3,8"/>
+                  </svg>
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       <Prose>
         <Content />
       </Prose>

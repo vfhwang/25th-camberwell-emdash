@@ -37,7 +37,7 @@ const { class: className, ...rest } = Astro.props;
      * Typography & Spacing
      * =================== */
     --sw-prose-line-height: var(--prose-line-height, 1.6);
-    --sw-prose-spacing: var(--prose-spacing, 1.25em);
+    --sw-prose-spacing: var(--prose-spacing, 1em);
     --sw-prose-heading-spacing: var(--prose-heading-spacing, 1.5em);
     --sw-prose-code-size: var(--prose-code-size, 0.875em);
     --sw-prose-list-indent: var(--prose-list-indent, 1.625em);
@@ -55,11 +55,11 @@ const { class: className, ...rest } = Astro.props;
     --sw-prose-heading-font: var(--prose-heading-font, var(--font-heading, inherit));
     --sw-prose-heading-weight: var(--prose-heading-weight, 600);
     --sw-prose-heading-line-height: var(--prose-heading-line-height, 1.25);
-    --sw-prose-h1-size: var(--prose-h1-size, 2.25em);
+    --sw-prose-h1-size: var(--prose-h1-size, 1.5em);
     --sw-prose-h1-weight: var(--prose-h1-weight, var(--sw-prose-heading-weight));
-    --sw-prose-h2-size: var(--prose-h2-size, 1.5em);
+    --sw-prose-h2-size: var(--prose-h2-size, 1.2em);
     --sw-prose-h2-weight: var(--prose-h2-weight, var(--sw-prose-heading-weight));
-    --sw-prose-h3-size: var(--prose-h3-size, 1.25em);
+    --sw-prose-h3-size: var(--prose-h3-size, 1.05em);
     --sw-prose-h3-weight: var(--prose-h3-weight, var(--sw-prose-heading-weight));
     --sw-prose-h4-size: var(--prose-h4-size, 1em);
     --sw-prose-h4-weight: var(--prose-h4-weight, var(--sw-prose-heading-weight));
@@ -126,6 +126,7 @@ const { class: className, ...rest } = Astro.props;
     /* ===================
      * Base styles
      * =================== */
+    font-size: 1.0625rem;
     line-height: var(--sw-prose-line-height);
     color: var(--sw-prose-color);
   }
@@ -141,7 +142,7 @@ const { class: className, ...rest } = Astro.props;
   .sw-prose
     :not(h1, h2, h3, h4, h5, h6)
     + :is(h1, h2, h3, h4, h5, h6):not(:where(.not-sw-prose *)) {
-    margin-top: var(--sw-prose-heading-spacing);
+    margin-top: 2.5em;
   }
 
   /* First/last child margin reset */
@@ -166,25 +167,33 @@ const { class: className, ...rest } = Astro.props;
   .sw-prose h1:not(:where(.not-sw-prose *)) {
     font-size: var(--sw-prose-h1-size);
     font-weight: var(--sw-prose-h1-weight);
-    margin-bottom: 0.889em;
+    margin-top: 2em;
+    margin-bottom: 0.4em;
+    scroll-margin-top: 2rem;
   }
 
   .sw-prose h2:not(:where(.not-sw-prose *)) {
     font-size: var(--sw-prose-h2-size);
     font-weight: var(--sw-prose-h2-weight);
-    margin-bottom: 0.667em;
+    margin-top: 2em;
+    margin-bottom: 0.4em;
+    scroll-margin-top: 2rem;
   }
 
   .sw-prose h3:not(:where(.not-sw-prose *)) {
     font-size: var(--sw-prose-h3-size);
     font-weight: var(--sw-prose-h3-weight);
-    margin-bottom: 0.6em;
+    margin-top: 2em;
+    margin-bottom: 0.4em;
+    scroll-margin-top: 2rem;
   }
 
   .sw-prose h4:not(:where(.not-sw-prose *)) {
     font-size: var(--sw-prose-h4-size);
     font-weight: var(--sw-prose-h4-weight);
-    margin-bottom: 0.5em;
+    margin-top: 2em;
+    margin-bottom: 0.4em;
+    scroll-margin-top: 2rem;
   }
 
   .sw-prose h5:not(:where(.not-sw-prose *)),
@@ -196,7 +205,7 @@ const { class: className, ...rest } = Astro.props;
 
   /* Reset margin-top after headings */
   .sw-prose :is(h1, h2, h3, h4, h5, h6) + *:not(:where(.not-sw-prose *)) {
-    margin-top: 0;
+    margin-top: 0 !important;
   }
 
   /* --------------------------------------------------------------------------

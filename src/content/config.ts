@@ -11,6 +11,7 @@ const sectionPageSchema = z.object({
     photo: z.string(),
     caption: z.string().optional(),
   })).optional(),
+  tableOfContents: z.boolean().optional(),
   showInNav: z.boolean().optional(),
   _template: z.string().optional(),
 });

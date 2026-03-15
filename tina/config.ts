@@ -71,6 +71,7 @@ export default defineConfig({
               label: 'Page',
               fields: [
                 { type: 'string' as const, name: 'title', label: 'Title', isTitle: true, required: true },
+                { type: 'boolean' as const, name: 'tableOfContents', label: 'Table of contents' },
                 { type: 'rich-text' as const, name: 'body', label: 'Body', isBody: true },
               ],
             },

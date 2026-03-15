@@ -1,6 +1,7 @@
 ---
 showInNav: false
 title: Info for parents
+tableOfContents: true
 _template: subPage
 ---
 
@@ -22,9 +23,9 @@ Scouts who regularly choose not to take part or are disruptive may, after a warn
 
 We run weekend hikes, camps, and other activities throughout the year — these are just as important as weekly meetings. See upcoming events in OSM or on our calendar.
 
-Depending on the venue and group size, we may use mixed-gender sleeping arrangements (e.g. shared dormitories or expedition shelters). 
+Depending on the venue and group size, we may use mixed-gender sleeping arrangements (e.g. shared dormitories or expedition shelters).
 
-We usually send a kit list and specific details for trips out a few weeks before the event. See previous kit lists to get an idea of useful equipment. 
+We usually send a kit list and specific details for trips out a few weeks before the event. See previous kit lists to get an idea of useful equipment.
 
 All activities involve some risk. We manage this carefully — each trip has a risk assessment approved by Southwark Scouts. You can read more about how this works on the Scouts website, or specific assessments are available on request.
 
@@ -37,7 +38,7 @@ Every section is run by volunteers, and we couldn’t operate without the suppor
 * Support at meetings
 * Driving vans (especially for our larger summer trips!)
 
-If you can help with any of the above, or anything else, drop us an email at scouts\@dulwich.org.uk or talk to your section leader after a meeting. 
+If you can help with any of the above, or anything else, drop us an email at [scouts@dulwich.org.uk](mailto:scouts@dulwich.org.uk) or talk to your section leader after a meeting.
 
 # Uniform
 
@@ -47,9 +48,9 @@ Scouts: Uniform green shirt, navy activity bottoms, group scarf and woggle
 
 For the first few meetings, casual clothes are fine. You’ll need uniform by early November to join officially at our Investiture Evening.
 
-You can buy uniform tops from sites like the Scout Store, Scout and Guide Shop, or Glasgow Scout Shop. 
+You can buy uniform tops from sites like the Scout Store, Scout and Guide Shop, or Glasgow Scout Shop.
 
-We sell scarves (£4) and woggles (£2) at weekly meetings. You can’t get these anywhere else. 
+We sell scarves (£4) and woggles (£2) at weekly meetings. You can’t get these anywhere else.
 
 We don’t require official Scout trousers, but please wear suitable navy activity trousers or a skirt (e.g. Craghoppers).
 
@@ -95,12 +96,12 @@ We don’t want money to stop anyone joining in.
 
 We have a fund to help with trip or membership costs — no forms, just a chat.
 
-To ask about support, email scouts\@dulwich.org.uk or speak to your child’s leader in confidence.
+To ask about support, email [scouts@dulwich.org.uk](mailto:scouts@dulwich.org.uk) or speak to your child’s leader in confidence.
 
 # Who We Are
 
-We’re a mix of parents of current or former scouts, ex-scouts from the group, and sometimes both! We host an annual Meet The Leaders event in early October as an opportunity to get to know your section leaders.  
+We’re a mix of parents of current or former scouts, ex-scouts from the group, and sometimes both! We host an annual Meet The Leaders event in early October as an opportunity to get to know your section leaders.
 
 # Got a question?
 
-Drop us an email at scouts\@dulwich.org.uk and we’ll be more than happy to help.
+Drop us an email at [scouts@dulwich.org.uk](mailto:scouts@dulwich.org.uk) and we’ll be more than happy to help.
