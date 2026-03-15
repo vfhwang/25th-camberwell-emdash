@@ -1,13 +1,13 @@
 ---
-_template: joinPage
 title: Explorers
-tagline: Independence and leadership for 14 to 18 year olds.
+tagline: Years 10+
 ageRange: 14 – 18
-meetingDay: Thursday
-meetingTime: '7:30pm – 9:30pm'
-meetingLocation: 'St Giles Church Hall, Camberwell'
+meetingDay: Tuesday
+meetingTime: '6:30pm – 8:30pm'
+meetingLocation: 'Trevor Bailey Sports Ground, SE21'
 contactEmail: explorers@25thcamberwell.org.uk
 showPhotos: true
+_template: joinPage
 ---
 
 Explorer Scouts are 14 to 18 year olds who plan and run their own programme. Explorers take on high-adventure activities, international expeditions, and leadership roles — including supporting younger sections as Young Leaders.
