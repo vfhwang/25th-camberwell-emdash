@@ -11,15 +11,12 @@ joinImages:
 _template: joinPage
 ---
 
-Scouts gives young people aged 10½ to 14 the skills and confidence to navigate real challenges. From cooking over a fire to hiking in the hills, Scouts earn a wide range of badges across skills, activity, and community.
+We are currently full. Sign up for our waiting list below. 
 
-## What we do
+Scouts is about going on adventures, mastering skills for life and making new friends. A meeting might involve cooking on an open fire, building a catapult, directing a film or navigating a hike. We run a range of camps every year, culminating in our traditional 10 day Summer Camp. 
 
-* Hiking, camping, and expeditions
-* First aid, navigation, and survival skills
-* Community service and leadership projects
-* The Duke of Edinburgh Award
+Whilst we are sponsored by Dulwich College with the aim of providing Scouting activities for pupils, we are keen to offer places to non Dulwich pupils where we can. Please note that our camps and activities generally work around Dulwich College term dates, which may not align with other schools.
 
-## How to join
+We meet on Fridays in term-time from 5pm to 7pm. 
 
-Email us to find out about current availability and our next open evening.
+We can be contacted at scouts\@dulwich.org.uk with any questions, and look forward to seeing you in the new school year!
