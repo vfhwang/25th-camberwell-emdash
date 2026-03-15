@@ -1,14 +1,14 @@
 ---
-_template: joinPage
 title: Scouts
-tagline: Challenge and adventure for 10½ to 14 year olds.
-meetingDay: Wednesday
+tagline: Years 6 – 9
+meetingDay: Friday
 meetingTime: '7:00pm – 9:00pm'
 meetingLocation: 'St Giles Church Hall, Camberwell'
 showPhotos: true
 joinImages:
   - photo: /images/1c170a_eed3c3c3748a401bafda04b47099fb14~mv2.jpg
     caption: Xyz
+_template: joinPage
 ---
 
 Scouts gives young people aged 10½ to 14 the skills and confidence to navigate real challenges. From cooking over a fire to hiking in the hills, Scouts earn a wide range of badges across skills, activity, and community.
