@@ -1,12 +1,14 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 
-const sections = [
-  { slug: 'cubs',      title: 'Cubs',      years: 'years 4–5' },
-  { slug: 'scouts',    title: 'Scouts',    years: 'years 6–9' },
-  { slug: 'explorers', title: 'Explorers', years: 'years 10+' },
-];
+const SECTION_SLUGS = ['cubs', 'scouts', 'explorers'] as const;
+const sectionEntries = await Promise.all(SECTION_SLUGS.map(s => getEntry(s, 'join')));
+const sections = SECTION_SLUGS.map((slug, i) => ({
+  slug,
+  title: sectionEntries[i]?.data.title ?? slug,
+  tagline: sectionEntries[i]?.data.tagline ?? '',
+}));
 
 const homepagePages = await getCollection('pages', ({ data }) => !!data.showInNav);
 homepagePages.sort((a, b) => a.data.title.localeCompare(b.data.title));
@@ -31,7 +33,7 @@ const carouselImages = (images as CarouselImage[])
       <!-- Carousel first in DOM → appears directly below tagline on mobile -->
       {carouselImages.length > 0 && (
         <div class="min-[900px]:col-start-2 min-[900px]:row-start-1 w-full min-[900px]:sticky min-[900px]:top-[calc(50vh_-_200px)] min-[900px]:self-start flex justify-center">
-          <div class="w-full max-w-[410px] overflow-hidden">
+          <div class="w-full max-w-[410px]">
             <div class="swiper photo-swiper">
               <div class="swiper-wrapper">
                 {carouselImages.map(img => (
@@ -74,7 +76,7 @@ const carouselImages = (images as CarouselImage[])
           <div>
             <a href={`/${s.slug}`} data-section={s.slug} class="flex items-center justify-between min-h-[6.5rem] py-4 no-underline text-text group">
               <div>
-                <p class="text-[0.75rem] text-muted mb-1 font-mono">{s.years}</p>
+                <p class="text-[0.75rem] text-muted mb-1 font-mono">{s.tagline}</p>
                 <p class="link-title text-[2.1rem] md:text-[2.6rem] font-normal leading-none tracking-tight transition-colors">
                   {s.title}
                 </p>
