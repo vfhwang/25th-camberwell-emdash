@@ -31,7 +31,7 @@ const carouselImages = (images as CarouselImage[])
       <!-- Carousel first in DOM → appears directly below tagline on mobile -->
       {carouselImages.length > 0 && (
         <div class="min-[900px]:col-start-2 min-[900px]:row-start-1 w-full min-[900px]:sticky min-[900px]:top-[calc(50vh_-_200px)] min-[900px]:self-start flex justify-center">
-          <div class="w-full max-w-[410px]">
+          <div class="w-full max-w-[410px] overflow-hidden">
             <div class="swiper photo-swiper">
               <div class="swiper-wrapper">
                 {carouselImages.map(img => (
