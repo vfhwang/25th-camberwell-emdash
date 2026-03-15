@@ -21,10 +21,19 @@ const { title, description = '25th Camberwell Scout Group' } = Astro.props;
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <title>{title} — 25th Camberwell</title>
     <slot name="head" />
+    <style>body { padding-bottom: 88px; } @media (min-width: 768px) { body { padding-bottom: 56px; } }</style>
   </head>
-  <body class="min-h-screen bg-bg text-text font-sans">
+  <body class="bg-bg text-text font-sans">
 
-    <div class="px-5 md:px-16">
+    <footer class="fixed bottom-0 left-0 right-0 z-0 bg-[#1c1a16] text-[#c8c4bb] px-5 md:px-16 py-4 md:h-14 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-0">
+      <div class="flex items-center gap-3">
+        <a href="/" class="no-underline shrink-0"><img src="/fleur-de-lis.svg" alt="" aria-hidden="true" class="w-5 h-auto block" style="filter: invert(1);" /></a>
+        <a href="/" class="no-underline font-mono text-xs md:text-sm text-[#c8c4bb]">25th Camberwell Scouts (1st Dulwich College) and Dulwich Explorers</a>
+      </div>
+      <span class="font-mono text-xs md:text-sm">scouts@dulwich.org.uk</span>
+    </footer>
+
+    <div class="relative z-10 bg-bg px-5 md:px-16 min-h-screen pb-10">
       <header class="pt-10 pb-0 flex items-start justify-between">
         <a href="/" class="no-underline text-text block">
           <img src="/fleur-de-lis.svg" alt="" aria-hidden="true" class="w-8 h-auto mb-3 block" />
@@ -34,13 +43,9 @@ const { title, description = '25th Camberwell Scout Group' } = Astro.props;
         </a>
       </header>
 
-      <main class="pb-10">
+      <main>
         <slot />
       </main>
-
-      <footer class="max-w-[640px] pb-10 text-sm text-muted border-t border-site-border pt-6 font-mono">
-        25th Camberwell Scout Group · Registered Charity
-      </footer>
     </div>
 
   </body>
