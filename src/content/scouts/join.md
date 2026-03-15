@@ -18,5 +18,3 @@ Scouts is about going on adventures, mastering skills for life and making new fr
 Whilst we are sponsored by Dulwich College with the aim of providing Scouting activities for pupils, we are keen to offer places to non Dulwich pupils where we can. Please note that our camps and activities generally work around Dulwich College term dates, which may not align with other schools.
 
 We meet on Fridays in term-time from 5pm to 7pm. 
-
-We can be contacted at scouts\@dulwich.org.uk with any questions, and look forward to seeing you in the new school year!
