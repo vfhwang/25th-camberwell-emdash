@@ -16,14 +16,18 @@ let subTabs: { href: string; label: string }[] = [];
 
 if (section) {
   const [subPages, sectionEntry] = await Promise.all([
-    getCollection('pages', ({ id }) => id.startsWith(`${section}/`)),
-    getEntry('sections', section),
+    section === 'cubs'
+      ? getCollection('cubs', ({ id }) => id !== 'join')
+      : section === 'scouts'
+        ? getCollection('scouts', ({ id }) => id !== 'join')
+        : getCollection('explorers', ({ id }) => id !== 'join'),
+    getEntry(section, 'join'),
   ]);
   subPages.sort((a, b) => a.data.title.localeCompare(b.data.title));
 
   subTabs = [
     { href: `/${section}`, label: 'Join' },
-    ...subPages.map(p => ({ href: `/${p.id}`, label: p.data.title })),
+    ...subPages.map(p => ({ href: `/${section}/${p.id}`, label: p.data.title })),
     ...(sectionEntry?.data.showPhotos ? [{ href: `/${section}/photos`, label: 'Photos' }] : []),
   ];
 }

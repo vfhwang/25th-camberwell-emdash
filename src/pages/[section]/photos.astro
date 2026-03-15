@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import SectionNav from '../../components/SectionNav.astro';
 
@@ -7,10 +7,11 @@ const SECTIONS = ['cubs', 'scouts', 'explorers'] as const;
 type SectionSlug = typeof SECTIONS[number];
 
 export async function getStaticPaths() {
-  const sections = await getCollection('sections');
-  return sections
-    .filter(s => s.data.showPhotos)
-    .map(s => ({ params: { section: s.id } }));
+  const SECTIONS = ['cubs', 'scouts', 'explorers'] as const;
+  const entries = await Promise.all(SECTIONS.map(s => getEntry(s, 'join')));
+  return entries
+    .filter(e => e?.data.showPhotos)
+    .map(e => ({ params: { section: e!.collection } }));
 }
 
 const { section } = Astro.params as { section: SectionSlug };
@@ -29,7 +30,7 @@ const items = allAlbums
 <Layout title="Photos">
   <div data-section={section}>
     <SectionNav section={section} currentPath={Astro.url.pathname} />
-    <h1 class="text-[2.5rem] font-bold tracking-tighter leading-tight mb-8">Photos</h1>
+    <h1 class="text-[2.5rem] font-bold tracking-tighter leading-tight mb-8 mt-12">Photos</h1>
 
     {items.length === 0 ? (
       <p class="text-muted py-12">No albums yet — check back soon.</p>

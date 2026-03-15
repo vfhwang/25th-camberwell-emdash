@@ -12,17 +12,10 @@ const homepagePages = await getCollection('pages', ({ data }) => !!data.showInNa
 homepagePages.sort((a, b) => a.data.title.localeCompare(b.data.title));
 
 // Homepage settings (direct JSON import — TinaCMS manages this file)
-import homepageJson from '../content/homepage/index.json';
-const tagline: string = (homepageJson as { tagline?: string }).tagline ?? '';
-
-// Carousel images (TinaCMS-managed JSON files)
 interface CarouselImage { photo?: string; caption?: string; order?: number; }
-const rawImageModules = import.meta.glob<{ default: CarouselImage }>(
-  '../content/homepageImages/*.json',
-  { eager: true }
-);
-const carouselImages: CarouselImage[] = Object.values(rawImageModules)
-  .map(m => m.default)
+import homepageJson from '../content/homepage/index.json';
+const { tagline = '', images = [] } = homepageJson as { tagline?: string; images?: CarouselImage[] };
+const carouselImages = (images as CarouselImage[])
   .filter(d => d.photo)
   .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
 ---

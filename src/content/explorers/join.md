@@ -1,4 +1,5 @@
 ---
+_template: joinPage
 title: Explorers
 tagline: Independence and leadership for 14 to 18 year olds.
 ageRange: 14 – 18

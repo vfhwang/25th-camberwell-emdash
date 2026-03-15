@@ -26,73 +26,50 @@ export default defineConfig({
 
   schema: {
     collections: [
-      {
-        name: 'section',
-        label: 'Sections',
-        path: 'src/content/sections',
-        format: 'md',
-        fields: [
-          {
-            type: 'string',
-            name: 'title',
-            label: 'Title',
-            isTitle: true,
-            required: true,
-          },
-          {
-            type: 'string',
-            name: 'tagline',
-            label: 'Tagline',
-          },
-          {
-            type: 'string',
-            name: 'ageRange',
-            label: 'Age Range',
-            required: true,
-          },
-          {
-            type: 'string',
-            name: 'meetingDay',
-            label: 'Meeting Day',
-          },
-          {
-            type: 'string',
-            name: 'meetingTime',
-            label: 'Meeting Time',
-          },
-          {
-            type: 'string',
-            name: 'meetingLocation',
-            label: 'Meeting Location',
-          },
-          {
-            type: 'string',
-            name: 'contactEmail',
-            label: 'Contact Email',
-          },
-          {
-            type: 'boolean',
-            name: 'showPhotos',
-            label: 'Show Photos page',
-          },
-          {
-            type: 'object',
-            name: 'joinImages',
-            label: 'Join Page Images',
-            list: true,
-            fields: [
-              { type: 'image', name: 'photo', label: 'Photo' },
-              { type: 'string', name: 'caption', label: 'Caption' },
-            ],
-          },
-          {
-            type: 'rich-text',
-            name: 'body',
-            label: 'Body',
-            isBody: true,
-          },
-        ],
-      },
+      ...(['cubs', 'scouts', 'explorers'] as const).map((slug) => {
+        const label = slug.charAt(0).toUpperCase() + slug.slice(1);
+        return {
+          name: slug,
+          label,
+          path: `src/content/${slug}`,
+          format: 'md' as const,
+          templates: [
+            {
+              name: 'joinPage',
+              label: `Join ${label} (main page)`,
+              fields: [
+                { type: 'string' as const, name: 'title', label: 'Title', isTitle: true, required: true },
+                { type: 'string' as const, name: 'tagline', label: 'Tagline' },
+                { type: 'string' as const, name: 'ageRange', label: 'Age Range' },
+                { type: 'string' as const, name: 'meetingDay', label: 'Meeting Day' },
+                { type: 'string' as const, name: 'meetingTime', label: 'Meeting Time' },
+                { type: 'string' as const, name: 'meetingLocation', label: 'Meeting Location' },
+                { type: 'string' as const, name: 'contactEmail', label: 'Contact Email' },
+                { type: 'boolean' as const, name: 'showPhotos', label: 'Show Photos page' },
+                {
+                  type: 'object' as const,
+                  name: 'joinImages',
+                  label: 'Join Page Images',
+                  list: true,
+                  fields: [
+                    { type: 'image' as const, name: 'photo', label: 'Photo' },
+                    { type: 'string' as const, name: 'caption', label: 'Caption' },
+                  ],
+                },
+                { type: 'rich-text' as const, name: 'body', label: 'Body', isBody: true },
+              ],
+            },
+            {
+              name: 'subPage',
+              label: 'Page',
+              fields: [
+                { type: 'string' as const, name: 'title', label: 'Title', isTitle: true, required: true },
+                { type: 'rich-text' as const, name: 'body', label: 'Body', isBody: true },
+              ],
+            },
+          ],
+        };
+      }),
       {
         name: 'page',
         label: 'Pages',
@@ -105,36 +82,26 @@ export default defineConfig({
         ],
       },
       {
-        name: 'homepageImages',
-        label: 'Homepage Images',
-        path: 'src/content/homepageImages',
-        format: 'json',
-        ui: {
-          filename: {
-            readonly: false,
-            slugify: (values: { caption?: string }) =>
-              values.caption
-                ? values.caption.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
-                : 'image',
-          },
-        },
-        fields: [
-          { type: 'image', name: 'photo', label: 'Photo' },
-          { type: 'string', name: 'caption', label: 'Caption' },
-          { type: 'number', name: 'order', label: 'Order' },
-        ],
-      },
-      {
         name: 'homepage',
         label: 'Homepage',
         path: 'src/content/homepage',
         format: 'json',
         ui: {
           allowedActions: { create: false, delete: false },
-          router: () => '/',
         },
         fields: [
           { type: 'string', name: 'tagline', label: 'Tagline' },
+          {
+            type: 'object',
+            name: 'images',
+            label: 'Carousel Images',
+            list: true,
+            fields: [
+              { type: 'image', name: 'photo', label: 'Photo' },
+              { type: 'string', name: 'caption', label: 'Caption' },
+              { type: 'number', name: 'order', label: 'Order' },
+            ],
+          },
         ],
       },
       {
