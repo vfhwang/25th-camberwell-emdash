@@ -28,81 +28,88 @@ const carouselImages: CarouselImage[] = Object.values(rawImageModules)
 ---
 
 <Layout title="Home">
-  <div class="mt-10 grid grid-cols-1 min-[900px]:grid-cols-[1fr_400px] lg:grid-cols-[1fr_480px] xl:grid-cols-[640px_1fr] gap-8 min-[900px]:gap-16">
+  <div class="mt-10">
+    {tagline && (
+      <p class="min-[900px]:hidden text-muted text-[1rem] mb-6">{tagline}</p>
+    )}
 
-    <!-- Left column -->
-    <div class="max-w-[640px]">
-      {tagline && (
-        <p class="text-muted text-[1rem] mb-8">{tagline}</p>
-      )}
+    <div class="grid grid-cols-1 min-[900px]:grid-cols-[1fr_400px] lg:grid-cols-[1fr_480px] xl:grid-cols-[640px_1fr] gap-8 min-[900px]:gap-16">
 
-      <hr class="border-site-border mb-0" />
-
-      {sections.map(s => (
-        <div>
-          <a href={`/${s.slug}`} data-section={s.slug} class="flex items-center justify-between min-h-[6.5rem] py-4 no-underline text-text group">
-            <div>
-              <p class="text-[0.75rem] text-muted mb-1 font-mono">{s.years}</p>
-              <p class="link-title text-[2.1rem] md:text-[2.6rem] font-light leading-none tracking-tight transition-colors">
-                {s.title}
-              </p>
-            </div>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="arrow-icon flex-shrink-0 ml-4 text-site-border transition-colors">
-              <path d="M4 10h12M12 5.5 16.5 10 12 14.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-          <hr class="border-site-border" />
-        </div>
-      ))}
-
-      {homepagePages.map(page => (
-        <div>
-          <a href={`/${page.id}`} class="flex items-center justify-between min-h-[6.5rem] py-4 no-underline text-text group">
-            <p class="text-[2.1rem] md:text-[2.6rem] font-light leading-none tracking-tight group-hover:opacity-70 transition-opacity">
-              {page.data.title}
-            </p>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="arrow-icon flex-shrink-0 ml-4 text-site-border group-hover:text-[#9a958e] transition-colors">
-              <path d="M4 10h12M12 5.5 16.5 10 12 14.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-          <hr class="border-site-border" />
-        </div>
-      ))}
-    </div>
-
-    <!-- Right column: carousel, sticky and vertically centred -->
-    {carouselImages.length > 0 && (
-      <div class="w-full min-[900px]:sticky min-[900px]:top-[calc(50vh_-_200px)] min-[900px]:self-start flex justify-center">
-        <div class="w-full max-w-[410px]">
-          <div class="swiper photo-swiper">
-            <div class="swiper-wrapper">
-              {carouselImages.map(img => (
-                <div class="swiper-slide">
-                  <div class="bg-[#f8f5ef] p-4 pb-3">
-                    <img src={img.photo} alt={img.caption ?? ''} loading="lazy" class="w-full aspect-[4/3] object-cover block" />
-                    <div class="mt-3 text-[0.75rem] text-muted">
-                      <span class="font-mono">{img.caption ?? ''}</span>
+      <!-- Carousel first in DOM → appears directly below tagline on mobile -->
+      {carouselImages.length > 0 && (
+        <div class="min-[900px]:col-start-2 min-[900px]:row-start-1 w-full min-[900px]:sticky min-[900px]:top-[calc(50vh_-_200px)] min-[900px]:self-start flex justify-center">
+          <div class="w-full max-w-[410px]">
+            <div class="swiper photo-swiper">
+              <div class="swiper-wrapper">
+                {carouselImages.map(img => (
+                  <div class="swiper-slide">
+                    <div class="bg-[#f8f5ef] p-4 pb-3">
+                      <img src={img.photo} alt={img.caption ?? ''} loading="lazy" class="w-full aspect-[4/3] object-cover block" />
+                      <div class="mt-3 text-[0.75rem] text-muted">
+                        <span class="font-mono">{img.caption ?? ''}</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 mt-3">
+              <button class="carousel-prev" aria-label="Previous photo">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M12 4.5 7.5 10 12 15.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="carousel-next" aria-label="Next photo">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M8 4.5 12.5 10 8 15.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
             </div>
           </div>
-          <div class="flex justify-end gap-2 mt-3">
-            <button class="carousel-prev" aria-label="Previous photo">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M12 4.5 7.5 10 12 15.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <button class="carousel-next" aria-label="Next photo">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M8 4.5 12.5 10 8 15.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-          </div>
         </div>
+      )}
+
+      <!-- Left column: sections list -->
+      <div class="min-[900px]:col-start-1 min-[900px]:row-start-1 max-w-[640px]">
+        {tagline && (
+          <p class="hidden min-[900px]:block text-muted text-[1rem] mb-8">{tagline}</p>
+        )}
+
+        <hr class="border-site-border mb-0" />
+
+        {sections.map(s => (
+          <div>
+            <a href={`/${s.slug}`} data-section={s.slug} class="flex items-center justify-between min-h-[6.5rem] py-4 no-underline text-text group">
+              <div>
+                <p class="text-[0.75rem] text-muted mb-1 font-mono">{s.years}</p>
+                <p class="link-title text-[2.1rem] md:text-[2.6rem] font-normal leading-none tracking-tight transition-colors">
+                  {s.title}
+                </p>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="arrow-icon flex-shrink-0 ml-4 text-site-border transition-colors">
+                <path d="M4 10h12M12 5.5 16.5 10 12 14.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <hr class="border-site-border" />
+          </div>
+        ))}
+
+        {homepagePages.map(page => (
+          <div>
+            <a href={`/${page.id}`} class="flex items-center justify-between min-h-[6.5rem] py-4 no-underline text-text group">
+              <p class="text-[2.1rem] md:text-[2.6rem] font-normal leading-none tracking-tight group-hover:opacity-70 transition-opacity">
+                {page.data.title}
+              </p>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="arrow-icon flex-shrink-0 ml-4 text-site-border group-hover:text-[#9a958e] transition-colors">
+                <path d="M4 10h12M12 5.5 16.5 10 12 14.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <hr class="border-site-border" />
+          </div>
+        ))}
       </div>
-    )}
+
+    </div>
   </div>
 </Layout>
 
