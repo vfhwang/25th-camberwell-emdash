@@ -33,6 +33,15 @@ export default defineConfig({
           label,
           path: `src/content/${slug}`,
           format: 'md' as const,
+          ui: {
+            filename: {
+              readonly: false,
+              slugify: (values: { title?: string }) =>
+                values.title
+                  ? values.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
+                  : 'page',
+            },
+          },
           templates: [
             {
               name: 'joinPage',
@@ -40,11 +49,9 @@ export default defineConfig({
               fields: [
                 { type: 'string' as const, name: 'title', label: 'Title', isTitle: true, required: true },
                 { type: 'string' as const, name: 'tagline', label: 'Tagline' },
-                { type: 'string' as const, name: 'ageRange', label: 'Age Range' },
                 { type: 'string' as const, name: 'meetingDay', label: 'Meeting Day' },
                 { type: 'string' as const, name: 'meetingTime', label: 'Meeting Time' },
                 { type: 'string' as const, name: 'meetingLocation', label: 'Meeting Location' },
-                { type: 'string' as const, name: 'contactEmail', label: 'Contact Email' },
                 { type: 'boolean' as const, name: 'showPhotos', label: 'Show Photos page' },
                 {
                   type: 'object' as const,
@@ -75,6 +82,15 @@ export default defineConfig({
         label: 'Pages',
         path: 'src/content/pages',
         format: 'md',
+        ui: {
+          filename: {
+            readonly: false,
+            slugify: (values: { title?: string }) =>
+              values.title
+                ? values.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
+                : 'page',
+          },
+        },
         fields: [
           { type: 'string', name: 'title', label: 'Title', isTitle: true, required: true },
           { type: 'boolean', name: 'showInNav', label: 'Show on homepage' },

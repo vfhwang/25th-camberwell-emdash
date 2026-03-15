@@ -2,11 +2,9 @@
 _template: joinPage
 title: Explorers
 tagline: Independence and leadership for 14 to 18 year olds.
-ageRange: 14 – 18
 meetingDay: Thursday
 meetingTime: '7:30pm – 9:30pm'
 meetingLocation: 'St Giles Church Hall, Camberwell'
-contactEmail: explorers@25thcamberwell.org.uk
 showPhotos: true
 ---
 

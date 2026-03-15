@@ -3,11 +3,9 @@ import { defineCollection, z } from 'astro:content';
 const sectionPageSchema = z.object({
   title: z.string(),
   tagline: z.string().optional(),
-  ageRange: z.string().optional(),
   meetingDay: z.string().optional(),
   meetingTime: z.string().optional(),
   meetingLocation: z.string().optional(),
-  contactEmail: z.string().optional(),
   showPhotos: z.boolean().optional(),
   joinImages: z.array(z.object({
     photo: z.string(),
