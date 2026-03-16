@@ -1,10 +1,5 @@
 import { defineCollection, z } from 'astro:content';
 
-const imageSchema = z.array(z.object({
-  photo: z.string(),
-  caption: z.string().optional(),
-})).optional();
-
 const sectionPageSchema = z.object({
   title: z.string(),
   tagline: z.string().optional(),
@@ -12,8 +7,14 @@ const sectionPageSchema = z.object({
   meetingTime: z.string().optional(),
   meetingLocation: z.string().optional(),
   showPhotos: z.boolean().optional(),
-  joinImages: imageSchema,
-  images: imageSchema,
+  joinImages: z.array(z.object({
+    photo: z.string(),
+    caption: z.string().optional(),
+  })).optional(),
+  images: z.array(z.object({
+    photo: z.string(),
+    caption: z.string().optional(),
+  })).optional(),
   tableOfContents: z.boolean().optional(),
   showInNav: z.boolean().optional(),
   showContactForm: z.boolean().optional(),
@@ -28,7 +29,10 @@ const pages = defineCollection({
     title: z.string(),
     showInNav: z.boolean().default(false),
     showContactForm: z.boolean().optional(),
-    images: imageSchema,
+    images: z.array(z.object({
+      photo: z.string(),
+      caption: z.string().optional(),
+    })).optional(),
   }),
 });
 

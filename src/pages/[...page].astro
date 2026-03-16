@@ -47,7 +47,7 @@ const tocHeadings = tableOfContents ? headings.filter(h => h.depth >= 1 && h.dep
           <ul class="space-y-1.5">
             {tocHeadings.map(h => (
               <li style={h.depth === 2 ? 'padding-left: 1rem' : h.depth === 3 ? 'padding-left: 2rem' : ''}>
-                <a href={`#${h.slug}`} class="flex items-center gap-1.5 no-underline text-[0.875rem] text-[#9a968f] hover:text-text transition-colors">
+                <a href={`#${h.slug}`} class="flex items-center gap-1.5 no-underline text-[0.875rem] text-muted hover:text-text transition-colors">
                   <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
                     <polyline points="3,2 7,5 3,8"/>
                   </svg>
@@ -121,11 +121,14 @@ const tocHeadings = tableOfContents ? headings.filter(h => h.depth >= 1 && h.dep
   import Swiper from 'swiper';
   import 'swiper/css';
 
-  const swiper = new Swiper('.page-swiper', {
-    grabCursor: false,
-    loop: false,
-  });
+  const el = document.querySelector('.page-swiper');
+  if (el) {
+    const swiper = new Swiper('.page-swiper', {
+      grabCursor: false,
+      loop: false,
+    });
 
-  document.querySelector('.page-prev')?.addEventListener('click', () => swiper.slidePrev());
-  document.querySelector('.page-next')?.addEventListener('click', () => swiper.slideNext());
+    document.querySelector('.page-prev')?.addEventListener('click', () => swiper.slidePrev());
+    document.querySelector('.page-next')?.addEventListener('click', () => swiper.slideNext());
+  }
 </script>

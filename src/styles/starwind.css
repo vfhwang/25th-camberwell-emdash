@@ -112,6 +112,13 @@
   --sidebar-accent-foreground: var(--color-neutral-900);
   --sidebar-border: var(--color-neutral-200);
   --sidebar-outline: var(--color-neutral-400);
+
+  /* Site colour tokens */
+  --site-bg: #ede8dc;
+  --site-text: #1a1816;
+  --site-muted: #78746e;
+  --site-border: #ccc8c0;
+  --site-photo-bg: #f8f5ef;
 }
 
 .dark {
@@ -152,6 +159,13 @@
   --sidebar-accent-foreground: var(--color-neutral-100);
   --sidebar-border: var(--color-neutral-800);
   --sidebar-outline: var(--color-neutral-600);
+
+  /* Site dark mode overrides */
+  --site-bg: #1c1916;
+  --site-text: #ede8dc;
+  --site-muted: #9a968f;
+  --site-border: #2e2b27;
+  --site-photo-bg: #252220;
 }
 
 @layer base {
@@ -168,19 +182,39 @@
 
 /* ── Site tokens ── */
 @theme {
-  --color-bg: #ede8dc;
-  --color-text: #1a1816;
-  --color-muted: #78746e;
-  --color-site-border: #ccc8c0;
   --color-site-accent: #7413DC;
   --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'DM Mono', 'Courier New', monospace;
+}
+
+@theme inline {
+  --color-bg: var(--site-bg);
+  --color-text: var(--site-text);
+  --color-muted: var(--site-muted);
+  --color-site-border: var(--site-border);
+  --color-photo-bg: var(--site-photo-bg);
 }
 
 /* Per-section accent colour */
 [data-section="cubs"]      { --accent: #2a5c30; }
 [data-section="scouts"]    { --accent: #3d1f60; }
 [data-section="explorers"] { --accent: #132850; }
+
+/* Section hover colours — light mode */
+[data-section="cubs"]:hover .link-title      { color: #2a5c30; }
+[data-section="scouts"]:hover .link-title    { color: #3d1f60; }
+[data-section="explorers"]:hover .link-title { color: #132850; }
+[data-section="cubs"]:hover .arrow-icon      { color: #2a5c30; }
+[data-section="scouts"]:hover .arrow-icon    { color: #3d1f60; }
+[data-section="explorers"]:hover .arrow-icon { color: #132850; }
+
+/* Section hover colours — dark mode (lighter for contrast) */
+.dark [data-section="cubs"]:hover .link-title      { color: #5cb870; }
+.dark [data-section="scouts"]:hover .link-title    { color: #9b6fd4; }
+.dark [data-section="explorers"]:hover .link-title { color: #5b8ee0; }
+.dark [data-section="cubs"]:hover .arrow-icon      { color: #5cb870; }
+.dark [data-section="scouts"]:hover .arrow-icon    { color: #9b6fd4; }
+.dark [data-section="explorers"]:hover .arrow-icon { color: #5b8ee0; }
 
 /* Photos page filter button pressed states */
 .filter-btn[aria-pressed="true"]                           { background: #1a1816; border-color: #1a1816; color: #ede8dc; }

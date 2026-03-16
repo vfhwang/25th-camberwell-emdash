@@ -38,7 +38,7 @@ const carouselImages = (images as CarouselImage[])
               <div class="swiper-wrapper">
                 {carouselImages.map(img => (
                   <div class="swiper-slide">
-                    <div class="bg-[#f8f5ef] p-4 pb-3">
+                    <div class="bg-photo-bg p-4 pb-3">
                       <img src={img.photo} alt={img.caption ?? ''} loading="lazy" class="w-full aspect-[4/3] object-cover block" />
                       <div class="mt-3 text-[0.75rem] text-muted">
                         <span class="font-mono">{img.caption ?? ''}</span>
@@ -95,7 +95,7 @@ const carouselImages = (images as CarouselImage[])
               <p class="text-[2.1rem] md:text-[2.6rem] font-normal leading-none tracking-tight group-hover:opacity-70 transition-opacity">
                 {page.data.title}
               </p>
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="arrow-icon flex-shrink-0 ml-4 text-site-border group-hover:text-[#9a958e] transition-colors">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="arrow-icon flex-shrink-0 ml-4 text-site-border group-hover:text-muted transition-colors">
                 <path d="M4 10h12M12 5.5 16.5 10 12 14.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
@@ -128,14 +128,6 @@ const carouselImages = (images as CarouselImage[])
     color: var(--color-text);
   }
 
-  /* Section hover colours */
-  [data-section="cubs"]:hover .link-title      { color: #2a5c30; }
-  [data-section="scouts"]:hover .link-title    { color: #3d1f60; }
-  [data-section="explorers"]:hover .link-title { color: #132850; }
-
-  [data-section="cubs"]:hover .arrow-icon      { color: #2a5c30; }
-  [data-section="scouts"]:hover .arrow-icon    { color: #3d1f60; }
-  [data-section="explorers"]:hover .arrow-icon { color: #132850; }
 </style>
 
 <script>
