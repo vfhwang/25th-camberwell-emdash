@@ -74,6 +74,16 @@ export default defineConfig({
                 { type: 'string' as const, name: 'title', label: 'Title', isTitle: true, required: true },
                 { type: 'boolean' as const, name: 'tableOfContents', label: 'Table of contents' },
                 { type: 'boolean' as const, name: 'showContactForm', label: 'Show contact form' },
+                {
+                  type: 'object' as const,
+                  name: 'images',
+                  label: 'Images',
+                  list: true,
+                  fields: [
+                    { type: 'image' as const, name: 'photo', label: 'Photo' },
+                    { type: 'string' as const, name: 'caption', label: 'Caption' },
+                  ],
+                },
                 { type: 'rich-text' as const, name: 'body', label: 'Body', isBody: true },
               ],
             },
@@ -98,6 +108,16 @@ export default defineConfig({
           { type: 'string', name: 'title', label: 'Title', isTitle: true, required: true },
           { type: 'boolean', name: 'showInNav', label: 'Show on homepage' },
           { type: 'boolean', name: 'showContactForm', label: 'Show contact form' },
+          {
+            type: 'object',
+            name: 'images',
+            label: 'Images',
+            list: true,
+            fields: [
+              { type: 'image', name: 'photo', label: 'Photo' },
+              { type: 'string', name: 'caption', label: 'Caption' },
+            ],
+          },
           { type: 'rich-text', name: 'body', label: 'Body', isBody: true },
         ],
       },
