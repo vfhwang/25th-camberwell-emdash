@@ -17,7 +17,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, tagline, meetingDay, meetingTime, meetingLocation, joinImages, showContactForm } = entry.data;
+const { title, tagline, meetingDay, meetingTime, meetingLocation, joinImages, showContactForm, contactFormHeading } = entry.data;
 
 ---
 
@@ -88,9 +88,9 @@ const { title, tagline, meetingDay, meetingTime, meetingLocation, joinImages, sh
         <Content />
       </Prose>
 
-      {showContactForm && Astro.params.section === 'cubs' && <CubsForm />}
-      {showContactForm && Astro.params.section === 'scouts' && <ScoutsForm />}
-      {showContactForm && Astro.params.section === 'explorers' && <ExplorersForm />}
+      {showContactForm && Astro.params.section === 'cubs' && <CubsForm heading={contactFormHeading} />}
+      {showContactForm && Astro.params.section === 'scouts' && <ScoutsForm heading={contactFormHeading} />}
+      {showContactForm && Astro.params.section === 'explorers' && <ExplorersForm heading={contactFormHeading} />}
 
     </div>
   </div>

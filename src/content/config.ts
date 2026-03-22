@@ -18,6 +18,7 @@ const sectionPageSchema = z.object({
   tableOfContents: z.boolean().optional(),
   showInNav: z.boolean().optional(),
   showContactForm: z.boolean().optional(),
+  contactFormHeading: z.string().optional(),
   _template: z.string().optional(),
 });
 
@@ -29,6 +30,7 @@ const pages = defineCollection({
     title: z.string(),
     showInNav: z.boolean().default(false),
     showContactForm: z.boolean().optional(),
+    contactFormHeading: z.string().optional(),
     images: z.array(z.object({
       photo: z.string(),
       caption: z.string().optional(),

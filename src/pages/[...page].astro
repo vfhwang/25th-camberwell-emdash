@@ -33,7 +33,7 @@ export async function getStaticPaths() {
 
 const { entry, sectionSlug } = Astro.props;
 const { Content, headings } = await render(entry);
-const { title, tableOfContents, showContactForm, images } = entry.data;
+const { title, tableOfContents, showContactForm, contactFormHeading, images } = entry.data;
 const tocHeadings = tableOfContents ? headings.filter(h => h.depth >= 1 && h.depth <= 3) : [];
 ---
 
@@ -95,7 +95,7 @@ const tocHeadings = tableOfContents ? headings.filter(h => h.depth >= 1 && h.dep
         <Content />
       </Prose>
 
-      {showContactForm && <VolunteerForm />}
+      {showContactForm && <VolunteerForm heading={contactFormHeading} />}
     </div>
   </div>
 </Layout>

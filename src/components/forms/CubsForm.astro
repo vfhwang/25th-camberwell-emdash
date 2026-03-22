@@ -1,8 +1,12 @@
 ---
+interface Props {
+  heading?: string;
+}
+const { heading = 'Join Cubs' } = Astro.props;
 ---
 
 <section class="-mx-5 md:mx-0 mt-10 px-5 pt-5 pb-[60px] md:p-5 bg-[#f3efe5] dark:bg-[#141210]">
-  <h2 class="text-[1.1rem] font-medium mb-6">Join Cubs</h2>
+  <h2 class="text-[1.1rem] font-medium mb-6">{heading}</h2>
   <form
     data-netlify="true"
     name="contact-cubs"
