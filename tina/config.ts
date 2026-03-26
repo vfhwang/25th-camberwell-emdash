@@ -140,6 +140,7 @@ export default defineConfig({
             label: 'Photos page password',
             description: 'If set, visitors must enter this password to view the photos page. Leave blank for no password.',
           },
+          { type: 'boolean', name: 'showAlumniForm', label: 'Show alumni newsletter form' },
           {
             type: 'object',
             name: 'images',

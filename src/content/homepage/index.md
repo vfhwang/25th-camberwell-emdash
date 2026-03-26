@@ -1,6 +1,7 @@
 ---
 tagline: 'Providing Scouting for Dulwich College and the surrounding area'
 photosPassword: ''
+showAlumniForm: false
 images:
   - photo: '/images/tshirt-yellow.png'
     caption: 'Whatever'

@@ -56,6 +56,7 @@ const homepage = defineCollection({
   schema: z.object({
     tagline: z.string().optional(),
     photosPassword: z.string().optional(),
+    showAlumniForm: z.boolean().optional(),
     images: z.array(z.object({
       photo: z.string().optional(),
       caption: z.string().optional(),

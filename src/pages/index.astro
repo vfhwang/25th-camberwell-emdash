@@ -17,7 +17,7 @@ homepagePages.sort((a, b) => a.data.title.localeCompare(b.data.title));
 // Homepage configuration (TinaCMS manages src/content/homepage/index.md)
 interface CarouselImage { photo?: string; caption?: string; order?: number; }
 const homepageEntry = await getEntry('homepage', 'index');
-const { tagline = '', images = [] } = homepageEntry?.data ?? {};
+const { tagline = '', images = [], showAlumniForm = false } = homepageEntry?.data ?? {};
 const carouselImages = ((images ?? []) as CarouselImage[])
   .filter((d: CarouselImage) => d.photo)
   .sort((a: CarouselImage, b: CarouselImage) => (a.order ?? 999) - (b.order ?? 999));
@@ -109,6 +109,57 @@ const { Content: HomepageBody } = homepageEntry ? await render(homepageEntry) : 
           <Prose class="mt-10">
             <HomepageBody />
           </Prose>
+        )}
+
+        {showAlumniForm && (
+          <section class="-mx-5 md:mx-0 mt-10 px-5 pt-5 pb-[60px] md:p-5 bg-[#f3efe5] dark:bg-[#141210]">
+            <h2 class="text-[1.1rem] font-medium mb-1">Alumni newsletter</h2>
+            <p class="text-[0.9rem] text-muted mb-6">Sign up to be kept informed about anniversary dinners and news</p>
+            <form
+              data-netlify="true"
+              name="alumni-newsletter"
+              method="POST"
+              action="/thanks"
+              data-netlify-honeypot="bot-field"
+            >
+              <input type="hidden" name="form-name" value="alumni-newsletter" />
+              <p class="hidden">
+                <label>Don't fill this out: <input name="bot-field" /></label>
+              </p>
+              <div class="space-y-5">
+                <div>
+                  <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="alumni_name">
+                    Name <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="alumni_name"
+                    name="name"
+                    required
+                    class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+                  />
+                </div>
+                <div>
+                  <label class="block font-mono text-[0.75rem] uppercase tracking-wider text-muted mb-1" for="alumni_email">
+                    Email <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="alumni_email"
+                    name="email"
+                    required
+                    class="w-full border border-site-border bg-bg px-3 py-2 text-[0.95rem] outline-none focus:border-text"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  class="w-full bg-text text-bg font-mono text-[0.8rem] uppercase tracking-wider px-6 py-3 hover:opacity-90 transition-opacity"
+                >
+                  Sign up
+                </button>
+              </div>
+            </form>
+          </section>
         )}
       </div>
 
