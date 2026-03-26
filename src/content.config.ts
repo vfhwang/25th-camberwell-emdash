@@ -51,10 +51,24 @@ const photos = defineCollection({
   }),
 });
 
+const homepage = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/homepage' }),
+  schema: z.object({
+    tagline: z.string().optional(),
+    photosPassword: z.string().optional(),
+    images: z.array(z.object({
+      photo: z.string().optional(),
+      caption: z.string().optional(),
+      order: z.number().optional(),
+    })).optional(),
+  }),
+});
+
 export const collections = {
   cubs: makeSectionCollection('cubs'),
   scouts: makeSectionCollection('scouts'),
   explorers: makeSectionCollection('explorers'),
   pages,
   photos,
+  homepage,
 };

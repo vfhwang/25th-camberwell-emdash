@@ -1,5 +1,5 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Prose from '../components/starwind/prose/Prose.astro';
 
@@ -21,7 +21,7 @@ const { tagline = '', images = [] } = homepageEntry?.data ?? {};
 const carouselImages = ((images ?? []) as CarouselImage[])
   .filter((d: CarouselImage) => d.photo)
   .sort((a: CarouselImage, b: CarouselImage) => (a.order ?? 999) - (b.order ?? 999));
-const { Content: HomepageBody } = homepageEntry ? await homepageEntry.render() : { Content: null };
+const { Content: HomepageBody } = homepageEntry ? await render(homepageEntry) : { Content: null };
 ---
 
 <Layout title="Home">
