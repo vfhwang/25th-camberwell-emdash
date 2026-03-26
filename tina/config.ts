@@ -128,7 +128,7 @@ export default defineConfig({
         name: 'homepage',
         label: 'Configuration',
         path: 'src/content/homepage',
-        format: 'json',
+        format: 'md',
         ui: {
           allowedActions: { create: false, delete: false },
         },
@@ -151,6 +151,7 @@ export default defineConfig({
               { type: 'number', name: 'order', label: 'Order' },
             ],
           },
+          { type: 'rich-text', name: 'body', label: 'Homepage Body', isBody: true },
         ],
       },
       {

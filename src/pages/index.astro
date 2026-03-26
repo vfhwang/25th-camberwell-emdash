@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import Prose from '../components/starwind/prose/Prose.astro';
 
 const SECTION_SLUGS = ['cubs', 'scouts', 'explorers'] as const;
 const sectionEntries = await Promise.all(SECTION_SLUGS.map(s => getEntry(s, 'join')));
@@ -13,13 +14,14 @@ const sections = SECTION_SLUGS.map((slug, i) => ({
 const homepagePages = await getCollection('pages', ({ data }) => !!data.showInNav);
 homepagePages.sort((a, b) => a.data.title.localeCompare(b.data.title));
 
-// Homepage settings (direct JSON import — TinaCMS manages this file)
+// Homepage configuration (TinaCMS manages src/content/homepage/index.md)
 interface CarouselImage { photo?: string; caption?: string; order?: number; }
-import homepageJson from '../content/homepage/index.json';
-const { tagline = '', images = [] } = homepageJson as { tagline?: string; images?: CarouselImage[] };
-const carouselImages = (images as CarouselImage[])
-  .filter(d => d.photo)
-  .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+const homepageEntry = await getEntry('homepage', 'index');
+const { tagline = '', images = [] } = homepageEntry?.data ?? {};
+const carouselImages = ((images ?? []) as CarouselImage[])
+  .filter((d: CarouselImage) => d.photo)
+  .sort((a: CarouselImage, b: CarouselImage) => (a.order ?? 999) - (b.order ?? 999));
+const { Content: HomepageBody } = homepageEntry ? await homepageEntry.render() : { Content: null };
 ---
 
 <Layout title="Home">
@@ -102,6 +104,12 @@ const carouselImages = (images as CarouselImage[])
             <hr class="border-site-border" />
           </div>
         ))}
+
+        {HomepageBody && (
+          <Prose class="mt-10">
+            <HomepageBody />
+          </Prose>
+        )}
       </div>
 
     </div>

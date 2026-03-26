@@ -1,8 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import configData from '../content/homepage/index.json';
-const photosPassword: string = (configData as any).photosPassword ?? '';
+const homepageEntry = await getEntry('homepage', 'index');
+const photosPassword: string = homepageEntry?.data?.photosPassword ?? '';
 
 const allAlbums = await getCollection('photos');
 const items = allAlbums.sort((a, b) => {
