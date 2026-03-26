@@ -20,16 +20,17 @@ const items = allAlbums.sort((a, b) => {
       <div class="gate-inner">
         <h2 class="gate-heading">Enter password to view photos</h2>
         <form id="gate-form" class="gate-form">
+          <label for="gate-input" class="sr-only">Password</label>
           <input
             id="gate-input"
             type="password"
             placeholder="Password"
-            autocomplete="off"
+            autocomplete="current-password"
             class="gate-input"
           />
           <button type="submit" class="gate-btn">Enter</button>
         </form>
-        <p id="gate-error" class="gate-error" hidden>Incorrect password.</p>
+        <p id="gate-error" class="gate-error" aria-live="assertive" hidden>Incorrect password.</p>
       </div>
     </div>
   )}
@@ -148,10 +149,17 @@ const items = allAlbums.sort((a, b) => {
     const input   = document.getElementById('gate-input');
     const error   = document.getElementById('gate-error');
 
+    if (!gate || !content || !form || !input || !error) return;
+
+    // Already unlocked this session?
     if (sessionStorage.getItem(SESSION_KEY) === 'true') {
       gate.remove();
       content.style.display = '';
+      return;
     }
+
+    // Focus the input on first load
+    input.focus();
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
