@@ -218,6 +218,11 @@
 
 /* Photos page filter button pressed states */
 .filter-btn[aria-pressed="true"]                           { background: #1a1816; border-color: #1a1816; color: #ede8dc; }
-.filter-btn[data-section="cubs"][aria-pressed="true"]      { background: #E07800; border-color: #E07800; color: white; }
-.filter-btn[data-section="scouts"][aria-pressed="true"]    { background: #008A3C; border-color: #008A3C; color: white; }
-.filter-btn[data-section="explorers"][aria-pressed="true"] { background: #1E4FD8; border-color: #1E4FD8; color: white; }
+.filter-btn[data-section="cubs"][aria-pressed="true"]      { background: #2a5c30; border-color: #2a5c30; color: white; }
+.filter-btn[data-section="scouts"][aria-pressed="true"]    { background: #3d1f60; border-color: #3d1f60; color: white; }
+.filter-btn[data-section="explorers"][aria-pressed="true"] { background: #132850; border-color: #132850; color: white; }
+
+.dark .filter-btn[aria-pressed="true"]                           { background: #3a3530; border-color: #3a3530; color: #ede8dc; }
+.dark .filter-btn[data-section="cubs"][aria-pressed="true"]      { background: #3a7042; border-color: #3a7042; color: white; }
+.dark .filter-btn[data-section="scouts"][aria-pressed="true"]    { background: #5a3488; border-color: #5a3488; color: white; }
+.dark .filter-btn[data-section="explorers"][aria-pressed="true"] { background: #1e4578; border-color: #1e4578; color: white; }

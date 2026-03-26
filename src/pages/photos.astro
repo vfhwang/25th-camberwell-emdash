@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import Button from '../components/starwind/button/Button.astro';
 
 const allAlbums = await getCollection('photos');
 const items = allAlbums.sort((a, b) => {
@@ -14,14 +13,34 @@ const items = allAlbums.sort((a, b) => {
 
 <Layout title="Photos">
   <meta name="robots" content="noindex" slot="head" />
-  <h1 class="text-[2rem] font-medium mb-6">Photo albums</h1>
+  <h1 class="text-[2rem] font-medium mt-16 mb-6">Photo albums</h1>
 
   {items.length > 0 && (
-    <div class="flex gap-2 flex-wrap mb-8" role="group" aria-label="Filter by section">
-      <Button variant="outline" size="sm" class="rounded-full filter-btn" data-section="all" aria-pressed="true">All</Button>
-      <Button variant="outline" size="sm" class="rounded-full filter-btn" data-section="cubs" aria-pressed="false">Cubs</Button>
-      <Button variant="outline" size="sm" class="rounded-full filter-btn" data-section="scouts" aria-pressed="false">Scouts</Button>
-      <Button variant="outline" size="sm" class="rounded-full filter-btn" data-section="explorers" aria-pressed="false">Explorers</Button>
+    <div class="flex flex-wrap items-center gap-3 mb-8">
+      <div class="flex gap-2 flex-wrap" role="group" aria-label="Filter by section">
+        {(['all', 'cubs', 'scouts', 'explorers'] as const).map(section => (
+          <button
+            class="filter-btn px-4 py-1.5 text-sm rounded-full border border-site-border bg-bg text-muted transition-colors hover:text-text hover:border-text"
+            data-section={section}
+            aria-pressed={section === 'all' ? 'true' : 'false'}
+          >
+            {section === 'all' ? 'All' : section.charAt(0).toUpperCase() + section.slice(1)}
+          </button>
+        ))}
+      </div>
+
+      <div class="relative sm:ml-auto w-full sm:w-[256px]">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-muted w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input
+          id="photo-search"
+          type="search"
+          placeholder="Search albums…"
+          autocomplete="off"
+          class="w-full pl-9 pr-3 py-2 text-sm border border-site-border bg-bg text-text rounded-full outline-none focus:border-text placeholder:text-muted"
+        />
+      </div>
     </div>
   )}
 
@@ -36,6 +55,7 @@ const items = allAlbums.sort((a, b) => {
           rel="noopener noreferrer"
           class="block no-underline group card"
           data-sections={item.data.sections?.join(',') ?? ''}
+          data-title={item.data.title.toLowerCase()}
         >
           <div class="bg-photo-bg p-4 pb-3 h-full">
             <div class="aspect-[4/3] overflow-hidden">
@@ -52,28 +72,47 @@ const items = allAlbums.sort((a, b) => {
         </a>
       ))}
     </div>
+    <p id="no-results" class="hidden text-muted py-12">No albums match your search.</p>
   )}
 </Layout>
 
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-  const cards = document.querySelectorAll<HTMLAnchorElement>('#photo-grid .card');
+  const cards   = document.querySelectorAll<HTMLAnchorElement>('#photo-grid .card');
+  const search  = document.getElementById('photo-search') as HTMLInputElement | null;
+  const noResults = document.getElementById('no-results');
+
+  let activeSection = 'all';
+  let searchQuery   = '';
+
+  function applyFilters() {
+    let visible = 0;
+    cards.forEach(card => {
+      const cardSections = card.dataset.sections?.split(',').filter(Boolean) ?? [];
+      const title = card.dataset.title ?? '';
+
+      const sectionMatch = activeSection === 'all' ||
+        (cardSections.length > 0 && cardSections.includes(activeSection));
+      const searchMatch = searchQuery === '' || title.includes(searchQuery);
+
+      const show = sectionMatch && searchMatch;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    if (noResults) noResults.classList.toggle('hidden', visible > 0);
+  }
 
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
-      const section = btn.dataset.section!;
-
+      activeSection = btn.dataset.section!;
       buttons.forEach(b => b.setAttribute('aria-pressed', 'false'));
       btn.setAttribute('aria-pressed', 'true');
-
-      cards.forEach(card => {
-        if (section === 'all') {
-          card.hidden = false;
-          return;
-        }
-        const cardSections = card.dataset.sections?.split(',').filter(Boolean) ?? [];
-        card.hidden = cardSections.length > 0 && !cardSections.includes(section);
-      });
+      applyFilters();
     });
+  });
+
+  search?.addEventListener('input', () => {
+    searchQuery = search.value.trim().toLowerCase();
+    applyFilters();
   });
 </script>

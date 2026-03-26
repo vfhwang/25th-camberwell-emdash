@@ -1,92 +1,87 @@
 // Google Photos Album Extractor
-// Paste into DevTools console on https://photos.google.com/albums
+//
+// HOW TO USE:
+// 1. Open https://photos.google.com/albums in your browser
+// 2. Open DevTools (Cmd+Option+J on Mac)
+// 3. Paste this entire script into the Console and press Enter
+// 4. Leave the tab open and in focus — it will auto-scroll slowly (~2-3 min)
+// 5. Copy the JSON output and paste it back to Claude
 
 (async () => {
-  console.log('Starting — finding scrollable container...');
+  // Find the element that actually scrolls
+  function findScroller() {
+    let best = null;
+    let bestScore = 0;
+    for (const el of document.querySelectorAll('*')) {
+      const { overflowY, overflow } = getComputedStyle(el);
+      if (!['auto','scroll','overlay'].some(v => overflowY === v || overflow === v)) continue;
+      const scrollable = el.scrollHeight - el.clientHeight;
+      if (scrollable > bestScore) { bestScore = scrollable; best = el; }
+    }
+    return best;
+  }
+
+  const scroller = findScroller();
+  if (!scroller) { console.error('No scrollable container found'); return; }
+  console.log(`Scroller: <${scroller.tagName.toLowerCase()}> scrollHeight=${scroller.scrollHeight} clientHeight=${scroller.clientHeight}`);
 
   const collected = new Map();
 
   function harvest() {
-    const links = [...document.querySelectorAll('a[href*="/album/"]')];
-    for (const link of links) {
+    for (const link of document.querySelectorAll('a[href*="/album/"], a[href*="/share/"]')) {
       const href = link.href;
       if (!href || collected.has(href)) continue;
 
-      const title = (
-        link.getAttribute('aria-label') ||
-        [...link.querySelectorAll('div, span')]
-          .map(el => el.childElementCount === 0 ? el.textContent.trim() : '')
-          .filter(t => t.length > 1 && t.length < 120)[0] ||
-        'Untitled'
-      ).replace(/\s+/g, ' ').trim();
-
-      if (!title || title === 'Untitled') continue;
+      let title = link.getAttribute('aria-label') || '';
+      if (!title) {
+        const leaves = [...link.querySelectorAll('*')]
+          .filter(el => el.childElementCount === 0)
+          .map(el => el.textContent.trim())
+          .filter(t => t.length > 1 && t.length < 120);
+        title = leaves[0] || '';
+      }
+      title = title.replace(/\s+/g, ' ').trim();
+      if (!title) continue;
 
       let coverUrl = null;
       const img = link.querySelector('img');
       if (img?.src) {
         coverUrl = img.src;
       } else {
-        for (const div of link.querySelectorAll('div')) {
-          const bg = getComputedStyle(div).backgroundImage;
-          if (bg && bg !== 'none') {
-            const m = bg.match(/url\("?(.+?)"?\)/);
-            if (m) { coverUrl = m[1]; break; }
-          }
+        for (const el of link.querySelectorAll('[style*="background"]')) {
+          const bg = el.style.backgroundImage || getComputedStyle(el).backgroundImage;
+          const m = bg?.match(/url\(["']?(.+?)["']?\)/);
+          if (m) { coverUrl = m[1]; break; }
         }
       }
-
       collected.set(href, { title, href, coverUrl });
     }
   }
 
-  // Find the scrollable container — Google Photos scrolls a specific div, not the body
-  function findScroller() {
-    const candidates = [...document.querySelectorAll('*')].filter(el => {
-      if (el === document.body || el === document.documentElement) return false;
-      const s = getComputedStyle(el);
-      const overflows = ['auto', 'scroll'];
-      return (overflows.includes(s.overflowY) || overflows.includes(s.overflow)) &&
-             el.scrollHeight > el.clientHeight + 50;
-    });
-    // Pick the tallest one
-    return candidates.sort((a, b) => b.scrollHeight - a.scrollHeight)[0] || document.documentElement;
-  }
+  const STEP = 400;
+  const PAUSE = 700;
 
-  const scroller = findScroller();
-  console.log('Scrolling:', scroller.tagName, scroller.className.slice(0, 60));
+  // Start from the top
+  scroller.scrollTop = 0;
+  await new Promise(r => setTimeout(r, 500));
 
-  let lastScrollHeight = -1;
-  let stuckCount = 0;
-
-  while (stuckCount < 6) {
+  while (true) {
     harvest();
 
-    const before = scroller.scrollTop;
-    scroller.scrollTop += 2000;
-    window.scrollBy(0, 2000); // also try window scroll as fallback
+    const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 10;
+    console.log(`  scrollTop=${Math.round(scroller.scrollTop)}/${scroller.scrollHeight} albums=${collected.size}${atBottom ? ' — BOTTOM' : ''}`);
 
-    await new Promise(r => setTimeout(r, 1000));
+    if (atBottom) break;
 
-    harvest();
-
-    const currentScrollHeight = scroller.scrollHeight;
-    const scrolled = scroller.scrollTop;
-
-    console.log(`  scrollTop=${Math.round(scrolled)} scrollHeight=${currentScrollHeight} albums=${collected.size}`);
-
-    if (currentScrollHeight === lastScrollHeight) {
-      stuckCount++;
-    } else {
-      stuckCount = 0;
-    }
-    lastScrollHeight = currentScrollHeight;
+    scroller.scrollTop += STEP;
+    await new Promise(r => setTimeout(r, PAUSE));
   }
 
   harvest();
+  scroller.scrollTop = 0;
 
   const results = [...collected.values()];
-  console.log(`\n✅ Done — found ${results.length} albums`);
+  console.log(`\n✅ Found ${results.length} albums`);
   console.log('=== COPY EVERYTHING BELOW THIS LINE ===');
   console.log(JSON.stringify(results, null, 2));
   console.log('=== COPY EVERYTHING ABOVE THIS LINE ===');
