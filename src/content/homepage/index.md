@@ -1,6 +1,6 @@
 ---
 tagline: Providing Scouting for Dulwich College and the surrounding area
-photosPassword: ''
+photosPassword: password
 showAlumniForm: true
 images:
   - photo: /images/tshirt-yellow.png
