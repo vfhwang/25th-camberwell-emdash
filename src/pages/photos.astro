@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import configData from '../content/homepage/index.json';
+const photosPassword: string = (configData as any).photosPassword ?? '';
 
 const allAlbums = await getCollection('photos');
 const items = allAlbums.sort((a, b) => {
@@ -13,67 +15,87 @@ const items = allAlbums.sort((a, b) => {
 
 <Layout title="Photos">
   <meta name="robots" content="noindex" slot="head" />
-  <h1 class="text-[2rem] font-medium mt-16 mb-6">Photo albums</h1>
+  {photosPassword && (
+    <div id="photo-gate">
+      <div class="gate-inner">
+        <h2 class="gate-heading">Enter password to view photos</h2>
+        <form id="gate-form" class="gate-form">
+          <input
+            id="gate-input"
+            type="password"
+            placeholder="Password"
+            autocomplete="off"
+            class="gate-input"
+          />
+          <button type="submit" class="gate-btn">Enter</button>
+        </form>
+        <p id="gate-error" class="gate-error" hidden>Incorrect password.</p>
+      </div>
+    </div>
+  )}
+  <div id="photo-content" style={photosPassword ? 'display:none' : ''}>
+    <h1 class="text-[2rem] font-medium mt-16 mb-6">Photo albums</h1>
 
-  {items.length > 0 && (
-    <div class="flex flex-wrap items-center gap-3 mb-8">
-      <div class="flex gap-2 flex-wrap" role="group" aria-label="Filter by section">
-        {(['all', 'cubs', 'scouts', 'explorers'] as const).map(section => (
-          <button
-            class="filter-btn px-4 py-1.5 text-sm rounded-full border border-site-border bg-bg text-muted transition-colors hover:text-text hover:border-text"
-            data-section={section}
-            aria-pressed={section === 'all' ? 'true' : 'false'}
+    {items.length > 0 && (
+      <div class="flex flex-wrap items-center gap-3 mb-8">
+        <div class="flex gap-2 flex-wrap" role="group" aria-label="Filter by section">
+          {(['all', 'cubs', 'scouts', 'explorers'] as const).map(section => (
+            <button
+              class="filter-btn px-4 py-1.5 text-sm rounded-full border border-site-border bg-bg text-muted transition-colors hover:text-text hover:border-text"
+              data-section={section}
+              aria-pressed={section === 'all' ? 'true' : 'false'}
+            >
+              {section === 'all' ? 'All' : section.charAt(0).toUpperCase() + section.slice(1)}
+            </button>
+          ))}
+        </div>
+
+        <div class="relative sm:ml-auto w-full sm:w-[256px]">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-muted w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input
+            id="photo-search"
+            type="search"
+            placeholder="Search albums…"
+            autocomplete="off"
+            class="w-full pl-9 pr-3 py-2 text-sm border border-site-border bg-bg text-text rounded-full outline-none focus:border-text placeholder:text-muted"
+          />
+        </div>
+      </div>
+    )}
+
+    {items.length === 0 ? (
+      <p class="text-muted py-12">No albums yet — check back soon.</p>
+    ) : (
+      <div class="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5" id="photo-grid">
+        {items.map(item => (
+          <a
+            href={item.data.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block no-underline group card"
+            data-sections={item.data.sections?.join(',') ?? ''}
+            data-title={item.data.title.toLowerCase()}
           >
-            {section === 'all' ? 'All' : section.charAt(0).toUpperCase() + section.slice(1)}
-          </button>
+            <div class="bg-photo-bg p-4 pb-3 h-full">
+              <div class="aspect-[4/3] overflow-hidden">
+                {item.data.photo ? (
+                  <img src={item.data.photo} alt={item.data.title} loading="lazy" class="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-[1.02]" />
+                ) : (
+                  <div class="w-full h-full flex items-center justify-center text-muted text-3xl">📷</div>
+                )}
+              </div>
+              <div class="mt-3 text-[0.75rem] text-muted">
+                <span class="font-mono">{item.data.title}</span>
+              </div>
+            </div>
+          </a>
         ))}
       </div>
-
-      <div class="relative sm:ml-auto w-full sm:w-[256px]">
-        <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-muted w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
-        </svg>
-        <input
-          id="photo-search"
-          type="search"
-          placeholder="Search albums…"
-          autocomplete="off"
-          class="w-full pl-9 pr-3 py-2 text-sm border border-site-border bg-bg text-text rounded-full outline-none focus:border-text placeholder:text-muted"
-        />
-      </div>
-    </div>
-  )}
-
-  {items.length === 0 ? (
-    <p class="text-muted py-12">No albums yet — check back soon.</p>
-  ) : (
-    <div class="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5" id="photo-grid">
-      {items.map(item => (
-        <a
-          href={item.data.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="block no-underline group card"
-          data-sections={item.data.sections?.join(',') ?? ''}
-          data-title={item.data.title.toLowerCase()}
-        >
-          <div class="bg-photo-bg p-4 pb-3 h-full">
-            <div class="aspect-[4/3] overflow-hidden">
-              {item.data.photo ? (
-                <img src={item.data.photo} alt={item.data.title} loading="lazy" class="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-[1.02]" />
-              ) : (
-                <div class="w-full h-full flex items-center justify-center text-muted text-3xl">📷</div>
-              )}
-            </div>
-            <div class="mt-3 text-[0.75rem] text-muted">
-              <span class="font-mono">{item.data.title}</span>
-            </div>
-          </div>
-        </a>
-      ))}
-    </div>
-    <p id="no-results" class="hidden text-muted py-12">No albums match your search.</p>
-  )}
+      <p id="no-results" class="hidden text-muted py-12">No albums match your search.</p>
+    )}
+  </div>
 </Layout>
 
 <script>
@@ -116,3 +138,86 @@ const items = allAlbums.sort((a, b) => {
     applyFilters();
   });
 </script>
+
+{photosPassword && (
+  <script define:vars={{ photosPassword }}>
+    const SESSION_KEY = 'photos_gate_unlocked';
+    const gate    = document.getElementById('photo-gate');
+    const content = document.getElementById('photo-content');
+    const form    = document.getElementById('gate-form');
+    const input   = document.getElementById('gate-input');
+    const error   = document.getElementById('gate-error');
+
+    if (sessionStorage.getItem(SESSION_KEY) === 'true') {
+      gate.remove();
+      content.style.display = '';
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (input.value === photosPassword) {
+        sessionStorage.setItem(SESSION_KEY, 'true');
+        gate.remove();
+        content.style.display = '';
+      } else {
+        error.hidden = false;
+        input.value = '';
+        input.focus();
+      }
+    });
+  </script>
+)}
+
+<style>
+  #photo-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg);
+  }
+  .gate-inner {
+    width: 100%;
+    max-width: 360px;
+    padding: 0 1.5rem;
+  }
+  .gate-heading {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .gate-form {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .gate-input {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-site-border);
+    background: var(--color-bg);
+    color: var(--color-text);
+    border-radius: 4px;
+    outline: none;
+    font-size: 0.875rem;
+  }
+  .gate-input:focus {
+    border-color: var(--color-text);
+  }
+  .gate-btn {
+    padding: 0.5rem 1rem;
+    background: var(--color-text);
+    color: var(--color-bg);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.875rem;
+  }
+  .gate-btn:hover { opacity: 0.8; }
+  .gate-error {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: #dc2626;
+  }
+</style>
