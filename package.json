@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "@types/node": "^25.4.0",
+    "google-auth-library": "^10.6.2",
     "typescript": "^5.0.0"
   }
 }

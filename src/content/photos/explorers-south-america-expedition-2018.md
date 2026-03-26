@@ -1,0 +1,8 @@
+---
+title: 'Explorers South America Expedition 2018'
+date: '2018-01-01'
+photo: '/images/albums/explorers-south-america-expedition-2018.jpg'
+link: 'https://photos.google.com/album/AF1QipO1gs_paqSNjp_Q_F9O7XQBElSkkD9OdkqqkgGl'
+sections:
+  - explorers
+---

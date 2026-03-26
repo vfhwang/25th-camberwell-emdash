@@ -1,0 +1,8 @@
+---
+title: 'PLs Weekend - Dymchurch 2019'
+date: '2019-01-01'
+photo: '/images/albums/pls-weekend-dymchurch-2019.jpg'
+link: 'https://photos.google.com/album/AF1QipN3yHAkHE05OuKsHUSLsWqo9ZSAq70f03rD48fP'
+sections:
+  - scouts
+---

@@ -14,8 +14,7 @@ const items = allAlbums.sort((a, b) => {
 
 <Layout title="Photos">
   <meta name="robots" content="noindex" slot="head" />
-  <h1 class="text-[2.5rem] font-bold tracking-tighter leading-tight mb-2">Photos</h1>
-  <p class="text-[1.1rem] text-muted mb-6">Photo albums from 25th Camberwell activities</p>
+  <h1 class="text-[2rem] font-medium mb-6">Photo albums</h1>
 
   {items.length > 0 && (
     <div class="flex gap-2 flex-wrap mb-8" role="group" aria-label="Filter by section">
@@ -32,18 +31,24 @@ const items = allAlbums.sort((a, b) => {
     <div class="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5" id="photo-grid">
       {items.map(item => (
         <a
-          class="block rounded-lg overflow-hidden border border-site-border relative aspect-[4/3] bg-site-border transition hover:shadow-lg hover:-translate-y-0.5 no-underline card"
           href={item.data.link}
           target="_blank"
           rel="noopener noreferrer"
+          class="block no-underline group card"
           data-sections={item.data.sections?.join(',') ?? ''}
         >
-          {item.data.photo ? (
-            <img src={item.data.photo} alt={item.data.title} loading="lazy" class="w-full h-full object-cover block" />
-          ) : (
-            <div class="w-full h-full flex items-center justify-center bg-[#f0f0f0] text-muted text-3xl">📷</div>
-          )}
-          <span class="absolute inset-x-0 bottom-0 px-4 py-3 bg-gradient-to-t from-black/65 to-transparent text-white text-[0.9rem] font-semibold">{item.data.title}</span>
+          <div class="bg-photo-bg p-4 pb-3 h-full">
+            <div class="aspect-[4/3] overflow-hidden">
+              {item.data.photo ? (
+                <img src={item.data.photo} alt={item.data.title} loading="lazy" class="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-[1.02]" />
+              ) : (
+                <div class="w-full h-full flex items-center justify-center text-muted text-3xl">📷</div>
+              )}
+            </div>
+            <div class="mt-3 text-[0.75rem] text-muted">
+              <span class="font-mono">{item.data.title}</span>
+            </div>
+          </div>
         </a>
       ))}
     </div>

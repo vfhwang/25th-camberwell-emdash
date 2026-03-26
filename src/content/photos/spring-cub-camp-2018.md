@@ -1,0 +1,8 @@
+---
+title: 'Spring Cub camp 2018'
+date: '2018-01-01'
+photo: '/images/albums/spring-cub-camp-2018.jpg'
+link: 'https://photos.google.com/album/AF1QipNEr9TpYLjou8VJRibrCqtFokf0TuP52VmgWtSS'
+sections:
+  - cubs
+---

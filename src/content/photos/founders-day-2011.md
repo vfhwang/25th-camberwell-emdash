@@ -1,0 +1,10 @@
+---
+title: 'Founders Day 2011'
+date: '2011-01-01'
+photo: '/images/albums/founders-day-2011.jpg'
+link: 'https://photos.google.com/album/AF1QipMRmYjP4jk0p-hNozSWRE-alIzzLWvmv8mOL1Iu'
+sections:
+  - cubs
+  - explorers
+  - scouts
+---
