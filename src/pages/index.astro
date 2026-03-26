@@ -170,10 +170,15 @@ const { Content: HomepageBody } = homepageEntry ? await render(homepageEntry) : 
 <style>
   .photo-swiper {
     width: 100%;
+    transition: opacity 0.2s;
   }
 
-  /* Hide all slides except the first until Swiper initialises,
-     preventing a vertical stack flash before the cards effect kicks in */
+  /* Keep only first slide visible before init (preserves height),
+     and fade in once Swiper has initialised */
+  .photo-swiper:not(.swiper-initialized) {
+    opacity: 0;
+  }
+
   .photo-swiper:not(.swiper-initialized) .swiper-slide:not(:first-child) {
     display: none;
   }
