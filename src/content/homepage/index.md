@@ -11,6 +11,8 @@ images:
     order: 2
   - photo: /images/1c170a_eed3c3c3748a401bafda04b47099fb14~mv2.jpg
     caption: Something else
+  - photo: /images/albums/caving-in-somerset-2013.jpg
+    caption: Caving
 ---
 
 Test new content
