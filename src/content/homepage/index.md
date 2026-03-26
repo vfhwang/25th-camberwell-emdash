@@ -7,6 +7,8 @@ images:
     caption: Summer Camp
   - photo: /images/albums/caving-in-somerset-2013.jpg
     caption: Caving
+  - photo: /images/WhatsApp Image 2023-10-22 at 17.14.56.jpeg
+    caption: Ireland Expedition
 ---
 
 Test new content
