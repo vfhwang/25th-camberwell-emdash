@@ -126,7 +126,7 @@ export default defineConfig({
       },
       {
         name: 'homepage',
-        label: 'Homepage',
+        label: 'Configuration',
         path: 'src/content/homepage',
         format: 'json',
         ui: {
@@ -134,6 +134,12 @@ export default defineConfig({
         },
         fields: [
           { type: 'string', name: 'tagline', label: 'Tagline' },
+          {
+            type: 'string',
+            name: 'photosPassword',
+            label: 'Photos page password',
+            description: 'If set, visitors must enter this password to view the photos page. Leave blank for no password.',
+          },
           {
             type: 'object',
             name: 'images',

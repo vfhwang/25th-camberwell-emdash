@@ -1,5 +1,6 @@
 {
   "tagline": "Providing Scouting for Dulwich College and the surrounding area",
+  "photosPassword": "",
   "images": [
     { "photo": "/images/tshirt-yellow.png", "caption": "Whatever", "order": 1 },
     { "photo": "/images/IMG_1766.jpeg", "caption": "Another one", "order": 2 },
