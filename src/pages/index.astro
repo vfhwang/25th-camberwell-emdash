@@ -172,6 +172,12 @@ const { Content: HomepageBody } = homepageEntry ? await render(homepageEntry) : 
     width: 100%;
   }
 
+  /* Hide all slides except the first until Swiper initialises,
+     preventing a vertical stack flash before the cards effect kicks in */
+  .photo-swiper:not(.swiper-initialized) .swiper-slide:not(:first-child) {
+    display: none;
+  }
+
   .carousel-prev,
   .carousel-next {
     background: none;
