@@ -45,29 +45,6 @@ content:
       - name: body
         label: Body
         type: rich-text
-        
-  - name: photo-settings
-    label: Photo Settings
-    type: file
-    path: src/content/photo-settings/index.md
-    format: yaml-frontmatter
-    fields:
-      - name: photosPassword
-        label: Photos page password
-        type: string
-      - name: showPhotos
-        label: Show photo albums in section
-        type: object
-        fields:
-          - name: cubs
-            label: Cubs
-            type: boolean
-          - name: scouts
-            label: Scouts
-            type: boolean
-          - name: explorers
-            label: Explorers
-            type: boolean
 
   - name: join
     label: Sections
@@ -175,3 +152,26 @@ content:
               label: Scouts
             - value: explorers
               label: Explorers
+
+  - name: photo-settings
+    label: Photo Settings
+    type: file
+    path: src/content/photo-settings/index.md
+    format: yaml-frontmatter
+    fields:
+      - name: photosPassword
+        label: Photos page password
+        type: string
+      - name: showPhotos
+        label: Show photo albums in section
+        type: object
+        fields:
+          - name: cubs
+            label: Cubs
+            type: boolean
+          - name: scouts
+            label: Scouts
+            type: boolean
+          - name: explorers
+            label: Explorers
+            type: boolean
