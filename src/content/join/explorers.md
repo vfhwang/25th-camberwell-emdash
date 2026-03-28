@@ -4,9 +4,7 @@ tagline: Years 10+
 meetingDay: Tuesday
 meetingTime: '6:30pm – 8:30pm'
 meetingLocation: 'Trevor Bailey Sports Ground, SE21'
-showPhotos: true
 showContactForm: true
-_template: joinPage
 ---
 
 We meet most Tuesdays from 6:30pm to 8:30pm during term time.

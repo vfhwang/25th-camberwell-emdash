@@ -11,7 +11,7 @@ export async function getStaticPaths() {
   const SECTIONS = ['cubs', 'scouts', 'explorers'] as const;
   return Promise.all(SECTIONS.map(async (s) => ({
     params: { section: s },
-    props: { entry: await getEntry(s, 'join') },
+    props: { entry: await getEntry('join', s) },
   })));
 }
 
