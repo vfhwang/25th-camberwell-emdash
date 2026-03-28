@@ -51,7 +51,7 @@ content:
       - name: showAlumniForm
         label: Show Alumni Form
         type: boolean
-      - name: carousel
+      - name: images
         label: Carousel Images
         type: object
         list: true
@@ -62,9 +62,6 @@ content:
           - name: caption
             label: Caption
             type: string
-          - name: order
-            label: Display Order
-            type: number
       - name: body
         label: Body
         type: rich-text
