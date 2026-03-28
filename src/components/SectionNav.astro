@@ -15,24 +15,20 @@ const ALL_SECTIONS = ['cubs', 'scouts', 'explorers'] as const;
 let subTabs: { href: string; label: string }[] = [];
 
 if (section) {
-  const [subPages, sectionEntry] = await Promise.all([
-    section === 'cubs'
-      ? getCollection('cubs', ({ id }) => id !== 'join')
-      : section === 'scouts'
-        ? getCollection('scouts', ({ id }) => id !== 'join')
-        : getCollection('explorers', ({ id }) => id !== 'join'),
-    getEntry(section, 'join'),
+  const [subPages, joinEntry] = await Promise.all([
+    getCollection('pages', ({ data }) => data.section === section),
+    getEntry('join', section),
   ]);
   subPages.sort((a, b) => a.data.title.localeCompare(b.data.title));
 
   subTabs = [
     { href: `/${section}`, label: 'Join' },
-    ...subPages.map(p => ({ href: `/${section}/${p.id}`, label: p.data.title })),
-    ...(sectionEntry?.data.showPhotos ? [{ href: `/${section}/photos`, label: 'Photos' }] : []),
+    ...subPages.map(p => ({ href: `/${p.id}`, label: p.data.title })),
+    ...(joinEntry?.data.showPhotos ? [{ href: `/${section}/photos`, label: 'Photos' }] : []),
   ];
 }
 
-const navPages = await getCollection('pages', ({ data }) => !!data.showInNav);
+const navPages = await getCollection('pages', ({ data }) => data.section === 'main');
 navPages.sort((a, b) => a.data.title.localeCompare(b.data.title));
 ---
 

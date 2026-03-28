@@ -1,42 +1,35 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const sectionPageSchema = z.object({
-  title: z.string(),
-  tagline: z.string().optional(),
-  meetingDay: z.string().optional(),
-  meetingTime: z.string().optional(),
-  meetingLocation: z.string().optional(),
-  showPhotos: z.boolean().optional(),
-  joinImages: z.array(z.object({
-    photo: z.string(),
-    caption: z.string().optional(),
-  })).optional(),
-  images: z.array(z.object({
-    photo: z.string(),
-    caption: z.string().optional(),
-  })).optional(),
-  tableOfContents: z.boolean().optional(),
-  showInNav: z.boolean().optional(),
-  showContactForm: z.boolean().optional(),
-  _template: z.string().optional(),
-});
+const imageArray = z.array(z.object({
+  photo: z.string(),
+  caption: z.string().optional(),
+})).optional();
 
-const makeSectionCollection = (slug: string) => defineCollection({
-  loader: glob({ pattern: '**/*.md', base: `./src/content/${slug}` }),
-  schema: sectionPageSchema,
+const join = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/join' }),
+  schema: z.object({
+    title: z.string(),
+    tagline: z.string().optional(),
+    meetingDay: z.string().optional(),
+    meetingTime: z.string().optional(),
+    meetingLocation: z.string().optional(),
+    showPhotos: z.boolean().optional(),
+    showContactForm: z.boolean().optional(),
+    contactFormHeading: z.string().optional(),
+    joinImages: imageArray,
+  }),
 });
 
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({
     title: z.string(),
-    showInNav: z.boolean().default(false),
+    section: z.enum(['main', 'cubs', 'scouts', 'explorers']).default('main'),
     showContactForm: z.boolean().optional(),
-    images: z.array(z.object({
-      photo: z.string(),
-      caption: z.string().optional(),
-    })).optional(),
+    contactFormHeading: z.string().optional(),
+    tableOfContents: z.boolean().optional(),
+    images: imageArray,
   }),
 });
 
@@ -66,9 +59,7 @@ const homepage = defineCollection({
 });
 
 export const collections = {
-  cubs: makeSectionCollection('cubs'),
-  scouts: makeSectionCollection('scouts'),
-  explorers: makeSectionCollection('explorers'),
+  join,
   pages,
   photos,
   homepage,

@@ -1,6 +1,6 @@
 ---
 title: Volunteer with us
-showInNav: true
+section: main
 showContactForm: true
 images:
   - photo: /images/1c170a_eed3c3c3748a401bafda04b47099fb14~mv2.jpg

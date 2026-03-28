@@ -9,7 +9,6 @@ showContactForm: true
 joinImages:
   - photo: /images/1c170a_eed3c3c3748a401bafda04b47099fb14~mv2.jpg
     caption: Xyz
-_template: joinPage
 ---
 
 We are currently full. Sign up for our waiting list below.

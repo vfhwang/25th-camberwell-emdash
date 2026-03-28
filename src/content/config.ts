@@ -1,40 +1,34 @@
 import { defineCollection, z } from 'astro:content';
 
-const sectionPageSchema = z.object({
-  title: z.string(),
-  tagline: z.string().optional(),
-  meetingDay: z.string().optional(),
-  meetingTime: z.string().optional(),
-  meetingLocation: z.string().optional(),
-  showPhotos: z.boolean().optional(),
-  joinImages: z.array(z.object({
-    photo: z.string(),
-    caption: z.string().optional(),
-  })).optional(),
-  images: z.array(z.object({
-    photo: z.string(),
-    caption: z.string().optional(),
-  })).optional(),
-  tableOfContents: z.boolean().optional(),
-  showInNav: z.boolean().optional(),
-  showContactForm: z.boolean().optional(),
-  contactFormHeading: z.string().optional(),
-  _template: z.string().optional(),
-});
+const imageArray = z.array(z.object({
+  photo: z.string(),
+  caption: z.string().optional(),
+})).optional();
 
-const makeSectionCollection = () => defineCollection({ type: 'content', schema: sectionPageSchema });
+const join = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    tagline: z.string().optional(),
+    meetingDay: z.string().optional(),
+    meetingTime: z.string().optional(),
+    meetingLocation: z.string().optional(),
+    showPhotos: z.boolean().optional(),
+    showContactForm: z.boolean().optional(),
+    contactFormHeading: z.string().optional(),
+    joinImages: imageArray,
+  }),
+});
 
 const pages = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
-    showInNav: z.boolean().default(false),
+    section: z.enum(['main', 'cubs', 'scouts', 'explorers']).default('main'),
     showContactForm: z.boolean().optional(),
     contactFormHeading: z.string().optional(),
-    images: z.array(z.object({
-      photo: z.string(),
-      caption: z.string().optional(),
-    })).optional(),
+    tableOfContents: z.boolean().optional(),
+    images: imageArray,
   }),
 });
 
@@ -50,9 +44,7 @@ const photos = defineCollection({
 });
 
 export const collections = {
-  cubs: makeSectionCollection(),
-  scouts: makeSectionCollection(),
-  explorers: makeSectionCollection(),
+  join,
   pages,
   photos,
 };

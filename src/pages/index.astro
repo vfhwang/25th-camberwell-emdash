@@ -4,14 +4,14 @@ import Layout from '../layouts/Layout.astro';
 import Prose from '../components/starwind/prose/Prose.astro';
 
 const SECTION_SLUGS = ['cubs', 'scouts', 'explorers'] as const;
-const sectionEntries = await Promise.all(SECTION_SLUGS.map(s => getEntry(s, 'join')));
+const sectionEntries = await Promise.all(SECTION_SLUGS.map(s => getEntry('join', s)));
 const sections = SECTION_SLUGS.map((slug, i) => ({
   slug,
   title: sectionEntries[i]?.data.title ?? slug,
   tagline: sectionEntries[i]?.data.tagline ?? '',
 }));
 
-const homepagePages = await getCollection('pages', ({ data }) => !!data.showInNav);
+const homepagePages = await getCollection('pages', ({ data }) => data.section === 'main');
 homepagePages.sort((a, b) => a.data.title.localeCompare(b.data.title));
 
 // Homepage configuration (TinaCMS manages src/content/homepage/index.md)
