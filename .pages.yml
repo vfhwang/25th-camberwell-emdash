@@ -25,9 +25,6 @@ content:
       - name: tagline
         label: Tagline
         type: string
-      - name: showAlumniForm
-        label: Show Alumni Form
-        type: boolean
       - name: images
         label: Carousel Images
         type: object
@@ -42,6 +39,9 @@ content:
       - name: body
         label: Body
         type: rich-text
+      - name: showAlumniForm
+        label: Show Alumni Form
+        type: boolean
 
   - name: join
     label: Sections
