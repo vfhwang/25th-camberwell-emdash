@@ -1,4 +1,5 @@
 ---
+passwordProtect: false
 showPhotos:
   cubs: false
   scouts: false

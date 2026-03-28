@@ -23,6 +23,7 @@ const join = defineCollection({
 const photoSettings = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/photo-settings' }),
   schema: z.object({
+    passwordProtect: z.boolean().optional(),
     photosPassword: z.string().optional(),
     showPhotos: z.object({
       cubs: z.boolean().default(false),

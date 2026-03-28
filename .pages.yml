@@ -156,8 +156,11 @@ content:
     path: src/content/photo-settings/index.md
     format: yaml-frontmatter
     fields:
+      - name: passwordProtect
+        label: Password protect /photos page
+        type: boolean
       - name: photosPassword
-        label: Photos page password
+        label: Password
         type: string
       - name: showPhotos
         label: Show photo albums in section
