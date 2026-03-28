@@ -8,10 +8,11 @@ type SectionSlug = typeof SECTIONS[number];
 
 export async function getStaticPaths() {
   const SECTIONS = ['cubs', 'scouts', 'explorers'] as const;
-  const entries = await Promise.all(SECTIONS.map(s => getEntry(s, 'join')));
-  return entries
-    .filter(e => e?.data.showPhotos)
-    .map(e => ({ params: { section: e!.collection } }));
+  const photoSettings = await getEntry('photoSettings', 'index');
+  const showPhotos = photoSettings?.data.showPhotos ?? {};
+  return SECTIONS
+    .filter(s => showPhotos[s])
+    .map(s => ({ params: { section: s } }));
 }
 
 const { section } = Astro.params as { section: SectionSlug };
