@@ -14,10 +14,21 @@ const join = defineCollection({
     meetingDay: z.string().optional(),
     meetingTime: z.string().optional(),
     meetingLocation: z.string().optional(),
-    showPhotos: z.boolean().optional(),
     showContactForm: z.boolean().optional(),
     contactFormHeading: z.string().optional(),
     joinImages: imageArray,
+  }),
+});
+
+const photoSettings = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/photo-settings' }),
+  schema: z.object({
+    photosPassword: z.string().optional(),
+    showPhotos: z.object({
+      cubs: z.boolean().default(false),
+      scouts: z.boolean().default(false),
+      explorers: z.boolean().default(false),
+    }).optional(),
   }),
 });
 
@@ -48,7 +59,6 @@ const homepage = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/homepage' }),
   schema: z.object({
     tagline: z.string().optional(),
-    photosPassword: z.string().optional(),
     showAlumniForm: z.boolean().optional(),
     images: z.array(z.object({
       photo: z.string().optional(),
@@ -63,4 +73,5 @@ export const collections = {
   pages,
   photos,
   homepage,
+  photoSettings,
 };

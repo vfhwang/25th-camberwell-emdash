@@ -1,5 +1,6 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
+type SectionKey = 'cubs' | 'scouts' | 'explorers';
 
 interface Props {
   section?: 'cubs' | 'scouts' | 'explorers' | null;
@@ -15,16 +16,17 @@ const ALL_SECTIONS = ['cubs', 'scouts', 'explorers'] as const;
 let subTabs: { href: string; label: string }[] = [];
 
 if (section) {
-  const [subPages, joinEntry] = await Promise.all([
+  const [subPages, photoSettings] = await Promise.all([
     getCollection('pages', ({ data }) => data.section === section),
-    getEntry('join', section),
+    getEntry('photoSettings', 'index'),
   ]);
   subPages.sort((a, b) => a.data.title.localeCompare(b.data.title));
+  const showPhotos = photoSettings?.data.showPhotos?.[section as SectionKey] ?? false;
 
   subTabs = [
     { href: `/${section}`, label: 'Join' },
     ...subPages.map(p => ({ href: `/${p.id}`, label: p.data.title })),
-    ...(joinEntry?.data.showPhotos ? [{ href: `/${section}/photos`, label: 'Photos' }] : []),
+    ...(showPhotos ? [{ href: `/${section}/photos`, label: 'Photos' }] : []),
   ];
 }
 

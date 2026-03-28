@@ -4,7 +4,6 @@ tagline: Years 6 – 9
 meetingDay: Friday
 meetingTime: '7:00pm – 9:00pm'
 meetingLocation: 'Trevor Bailey Sports Ground, SE21'
-showPhotos: false
 showContactForm: true
 joinImages:
   - photo: /images/1c170a_eed3c3c3748a401bafda04b47099fb14~mv2.jpg
