@@ -70,7 +70,7 @@ content:
             type: boolean
 
   - name: join
-    label: Join Pages
+    label: Sections
     type: collection
     path: src/content/join
     format: yaml-frontmatter
