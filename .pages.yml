@@ -1,0 +1,267 @@
+media:
+  input: public/images
+  output: /images
+
+components:
+  imageGallery:
+    label: Images
+    type: object
+    list: true
+    fields:
+      - name: photo
+        label: Photo
+        type: image
+      - name: caption
+        label: Caption
+        type: string
+
+content:
+  - name: homepage
+    label: Homepage
+    type: file
+    path: src/content/homepage/index.md
+    format: yaml-frontmatter
+    fields:
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: photosPassword
+        label: Photos Password
+        type: string
+      - name: showAlumniForm
+        label: Show Alumni Form
+        type: boolean
+      - name: carousel
+        label: Carousel Images
+        type: object
+        list: true
+        fields:
+          - name: photo
+            label: Photo
+            type: image
+          - name: caption
+            label: Caption
+            type: string
+          - name: order
+            label: Display Order
+            type: number
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: cubs
+    label: Cubs
+    type: collection
+    path: src/content/cubs
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: _template
+        label: Page Type
+        type: select
+        options:
+          - value: joinPage
+            label: Join Page
+          - value: subPage
+            label: Sub Page
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: meetingDay
+        label: Meeting Day
+        type: string
+      - name: meetingTime
+        label: Meeting Time
+        type: string
+      - name: meetingLocation
+        label: Meeting Location
+        type: string
+      - name: showPhotos
+        label: Show Photos Section
+        type: boolean
+      - name: showContactForm
+        label: Show Contact Form
+        type: boolean
+      - name: showInNav
+        label: Show In Nav
+        type: boolean
+      - name: tableOfContents
+        label: Table of Contents
+        type: boolean
+      - name: joinImages
+        label: Join Page Images
+        component: imageGallery
+      - name: images
+        label: Images
+        component: imageGallery
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: scouts
+    label: Scouts
+    type: collection
+    path: src/content/scouts
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: _template
+        label: Page Type
+        type: select
+        options:
+          - value: joinPage
+            label: Join Page
+          - value: subPage
+            label: Sub Page
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: meetingDay
+        label: Meeting Day
+        type: string
+      - name: meetingTime
+        label: Meeting Time
+        type: string
+      - name: meetingLocation
+        label: Meeting Location
+        type: string
+      - name: showPhotos
+        label: Show Photos Section
+        type: boolean
+      - name: showContactForm
+        label: Show Contact Form
+        type: boolean
+      - name: showInNav
+        label: Show In Nav
+        type: boolean
+      - name: tableOfContents
+        label: Table of Contents
+        type: boolean
+      - name: joinImages
+        label: Join Page Images
+        component: imageGallery
+      - name: images
+        label: Images
+        component: imageGallery
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: explorers
+    label: Explorers
+    type: collection
+    path: src/content/explorers
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: _template
+        label: Page Type
+        type: select
+        options:
+          - value: joinPage
+            label: Join Page
+          - value: subPage
+            label: Sub Page
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: meetingDay
+        label: Meeting Day
+        type: string
+      - name: meetingTime
+        label: Meeting Time
+        type: string
+      - name: meetingLocation
+        label: Meeting Location
+        type: string
+      - name: showPhotos
+        label: Show Photos Section
+        type: boolean
+      - name: showContactForm
+        label: Show Contact Form
+        type: boolean
+      - name: showInNav
+        label: Show In Nav
+        type: boolean
+      - name: tableOfContents
+        label: Table of Contents
+        type: boolean
+      - name: joinImages
+        label: Join Page Images
+        component: imageGallery
+      - name: images
+        label: Images
+        component: imageGallery
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: pages
+    label: Pages
+    type: collection
+    path: src/content/pages
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: showInNav
+        label: Show In Nav
+        type: boolean
+      - name: showContactForm
+        label: Show Contact Form
+        type: boolean
+      - name: images
+        label: Images
+        component: imageGallery
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: photos
+    label: Photo Albums
+    type: collection
+    path: src/content/photos
+    format: yaml-frontmatter
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+    default:
+      sort: date
+      order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: cover
+        label: Cover Photo
+        type: image
+      - name: link
+        label: Album Link (external)
+        type: string
+      - name: sections
+        label: Sections
+        type: select
+        list: true
+        options:
+          - value: cubs
+            label: Cubs
+          - value: scouts
+            label: Scouts
+          - value: explorers
+            label: Explorers
