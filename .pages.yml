@@ -63,10 +63,11 @@ content:
         label: Page Type
         type: select
         options:
-          - value: joinPage
-            label: Join Page
-          - value: subPage
-            label: Sub Page
+          values:
+            - value: joinPage
+              label: Join Page
+            - value: subPage
+              label: Sub Page
       - name: tagline
         label: Tagline
         type: string
@@ -115,10 +116,11 @@ content:
         label: Page Type
         type: select
         options:
-          - value: joinPage
-            label: Join Page
-          - value: subPage
-            label: Sub Page
+          values:
+            - value: joinPage
+              label: Join Page
+            - value: subPage
+              label: Sub Page
       - name: tagline
         label: Tagline
         type: string
@@ -167,10 +169,11 @@ content:
         label: Page Type
         type: select
         options:
-          - value: joinPage
-            label: Join Page
-          - value: subPage
-            label: Sub Page
+          values:
+            - value: joinPage
+              label: Join Page
+            - value: subPage
+              label: Sub Page
       - name: tagline
         label: Tagline
         type: string
@@ -257,11 +260,12 @@ content:
       - name: sections
         label: Sections
         type: select
-        list: true
         options:
-          - value: cubs
-            label: Cubs
-          - value: scouts
-            label: Scouts
-          - value: explorers
-            label: Explorers
+          multiple: true
+          values:
+            - value: cubs
+              label: Cubs
+            - value: scouts
+              label: Scouts
+            - value: explorers
+              label: Explorers
