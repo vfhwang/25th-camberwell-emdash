@@ -1,0 +1,177 @@
+media:
+  input: public/images
+  output: /images
+
+components:
+  imageGallery:
+    label: Images
+    type: object
+    list: true
+    fields:
+      - name: photo
+        label: Photo
+        type: image
+      - name: caption
+        label: Caption
+        type: string
+
+content:
+  - name: homepage
+    label: Homepage
+    type: file
+    path: src/content/homepage/index.md
+    format: yaml-frontmatter
+    fields:
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: images
+        label: Carousel Images
+        type: object
+        list: true
+        fields:
+          - name: photo
+            label: Photo
+            type: image
+          - name: caption
+            label: Caption
+            type: string
+      - name: body
+        label: Body
+        type: rich-text
+      - name: showAlumniForm
+        label: Show Alumni Form
+        type: boolean
+
+  - name: join
+    label: Sections
+    type: collection
+    path: src/content/join
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: meetingDay
+        label: Meeting Day
+        type: string
+      - name: meetingTime
+        label: Meeting Time
+        type: string
+      - name: meetingLocation
+        label: Meeting Location
+        type: string
+      - name: showContactForm
+        label: Show Contact Form
+        type: boolean
+      - name: joinImages
+        label: Images
+        component: imageGallery
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: pages
+    label: Pages
+    type: collection
+    path: src/content/pages
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: section
+        label: Section on website
+        type: select
+        options:
+          values:
+            - value: main
+              label: Main (top-level)
+            - value: cubs
+              label: Cubs
+            - value: scouts
+              label: Scouts
+            - value: explorers
+              label: Explorers
+      - name: tableOfContents
+        label: Table of Contents
+        type: boolean
+      - name: showContactForm
+        label: Show Contact Form
+        type: boolean
+      - name: images
+        label: Images
+        component: imageGallery
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: photos
+    label: Photo Albums
+    type: collection
+    path: src/content/photos
+    format: yaml-frontmatter
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+    default:
+      sort: date
+      order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: cover
+        label: Cover Photo
+        type: image
+      - name: link
+        label: Album Link (external)
+        type: string
+      - name: sections
+        label: Sections
+        type: select
+        options:
+          multiple: true
+          values:
+            - value: cubs
+              label: Cubs
+            - value: scouts
+              label: Scouts
+            - value: explorers
+              label: Explorers
+
+  - name: photo-settings
+    label: Photo Settings
+    type: file
+    path: src/content/photo-settings/index.md
+    format: yaml-frontmatter
+    fields:
+      - name: passwordProtect
+        label: Password protect /photos page
+        type: boolean
+      - name: photosPassword
+        label: Password
+        type: string
+      - name: showPhotos
+        label: Show photo albums in section
+        type: object
+        fields:
+          - name: cubs
+            label: Cubs
+            type: boolean
+          - name: scouts
+            label: Scouts
+            type: boolean
+          - name: explorers
+            label: Explorers
+            type: boolean

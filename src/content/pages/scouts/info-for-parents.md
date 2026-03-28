@@ -1,8 +1,7 @@
 ---
-showInNav: false
 title: Info for parents
+section: scouts
 tableOfContents: true
-_template: subPage
 ---
 
 # Meetings
@@ -11,9 +10,9 @@ We meet Fridays during term time from 5pm - 7pm.
 
 We meet every week during term time, unless we're away on a trip. We usually follow Dulwich College term dates, as they sponsor us.
 
-Unless we say otherwise, we meet at the Trevor Bailey Sports Ground. Press the ‘Scouts’ doorbell, go in the main door, turn right — Scout HQ is upstairs.
+Unless we say otherwise, we meet at the Trevor Bailey Sports Ground. Press the 'Scouts' doorbell, go in the main door, turn right — Scout HQ is upstairs.
 
-We expect Scouts to attend regularly and take part — that’s how they get the most out of it. To make sure every place is well used, and because we always have a waiting list, we have a policy that:
+We expect Scouts to attend regularly and take part — that's how they get the most out of it. To make sure every place is well used, and because we always have a waiting list, we have a policy that:
 
 Scouts who miss three or more meetings in a term may lose their place.
 
@@ -33,7 +32,7 @@ We take photos during trips and activities, which we or Dulwich College (our spo
 
 # Volunteering with Us
 
-Every section is run by volunteers, and we couldn’t operate without the support we receive from parents. We most often need help with:
+Every section is run by volunteers, and we couldn't operate without the support we receive from parents. We most often need help with:
 
 * Support at meetings
 * Driving vans (especially for our larger summer trips!)
@@ -46,13 +45,13 @@ Cubs: Uniform green sweatshirt, navy activity bottoms, group scarf and woggle
 
 Scouts: Uniform green shirt, navy activity bottoms, group scarf and woggle
 
-For the first few meetings, casual clothes are fine. You’ll need uniform by early November to join officially at our Investiture Evening.
+For the first few meetings, casual clothes are fine. You'll need uniform by early November to join officially at our Investiture Evening.
 
 You can buy uniform tops from sites like the Scout Store, Scout and Guide Shop, or Glasgow Scout Shop.
 
-We sell scarves (£4) and woggles (£2) at weekly meetings. You can’t get these anywhere else.
+We sell scarves (£4) and woggles (£2) at weekly meetings. You can't get these anywhere else.
 
-We don’t require official Scout trousers, but please wear suitable navy activity trousers or a skirt (e.g. Craghoppers).
+We don't require official Scout trousers, but please wear suitable navy activity trousers or a skirt (e.g. Craghoppers).
 
 Most trips need full uniform for arrival and departure.
 
@@ -60,15 +59,15 @@ Second-hand uniform: We have a lot available for £3 an item. Just ask at a meet
 
 # Online Scout Manager (OSM)
 
-We use a system called OSM to help run the group. It reduces paperwork and helps us follow GDPR. You’ll get a sign-up link before your first term. If you have more than one child, you’ll need to click the link for each child to activate their profiles.
+We use a system called OSM to help run the group. It reduces paperwork and helps us follow GDPR. You'll get a sign-up link before your first term. If you have more than one child, you'll need to click the link for each child to activate their profiles.
 
 With OSM, you can:
 
-Let us know if you’ll miss a meeting
+Let us know if you'll miss a meeting
 
 Provide contact details
 
-Add medical and dietary info (write “None” if not needed)
+Add medical and dietary info (write "None" if not needed)
 
 Sign up and pay for trips and activities
 
@@ -76,32 +75,32 @@ Track badge progress
 
 # Subscriptions
 
-Membership costs £150 per year for all sections. This covers Scout Association fees, weekly meetings, and other running costs. We’ll ask for payment in early November if your child decides to join.
+Membership costs £150 per year for all sections. This covers Scout Association fees, weekly meetings, and other running costs. We'll ask for payment in early November if your child decides to join.
 
-Need help with costs? See below — we’re here to support.
+Need help with costs? See below — we're here to support.
 
 # Gift Aid
 
-If you’re a UK taxpayer, please tick the Gift Aid box in OSM. It makes a massive difference to our income, helps keep our costs down for everyone and only takes a minute. Thanks!
+If you're a UK taxpayer, please tick the Gift Aid box in OSM. It makes a massive difference to our income, helps keep our costs down for everyone and only takes a minute. Thanks!
 
 # Trips
 
 Trips are run at cost, based on how many sign up.
 
-Once confirmed in OSM, payment is due — and we can’t cancel the payment unless someone else takes the place. Once payment has been taken we cannot issue refunds.
+Once confirmed in OSM, payment is due — and we can't cancel the payment unless someone else takes the place. Once payment has been taken we cannot issue refunds.
 
 # Financial Support
 
-We don’t want money to stop anyone joining in.
+We don't want money to stop anyone joining in.
 
 We have a fund to help with trip or membership costs — no forms, just a chat.
 
-To ask about support, email [scouts@dulwich.org.uk](mailto:scouts@dulwich.org.uk) or speak to your child’s leader in confidence.
+To ask about support, email [scouts@dulwich.org.uk](mailto:scouts@dulwich.org.uk) or speak to your child's leader in confidence.
 
 # Who We Are
 
-We’re a mix of parents of current or former scouts, ex-scouts from the group, and sometimes both! We host an annual Meet The Leaders event in early October as an opportunity to get to know your section leaders.
+We're a mix of parents of current or former scouts, ex-scouts from the group, and sometimes both! We host an annual Meet The Leaders event in early October as an opportunity to get to know your section leaders.
 
 # Got a question?
 
-Drop us an email at [scouts@dulwich.org.uk](mailto:scouts@dulwich.org.uk) and we’ll be more than happy to help.
+Drop us an email at [scouts@dulwich.org.uk](mailto:scouts@dulwich.org.uk) and we'll be more than happy to help.

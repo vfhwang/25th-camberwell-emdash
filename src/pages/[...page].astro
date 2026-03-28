@@ -5,30 +5,17 @@ import Prose from '../components/starwind/prose/Prose.astro';
 import SectionNav from '../components/SectionNav.astro';
 import VolunteerForm from '../components/forms/VolunteerForm.astro';
 
-const SECTIONS = ['cubs', 'scouts', 'explorers'] as const;
-type SectionSlug = typeof SECTIONS[number];
+type SectionSlug = 'cubs' | 'scouts' | 'explorers';
 
 export async function getStaticPaths() {
-  const [pages, cubs, scouts, explorers] = await Promise.all([
-    getCollection('pages'),
-    getCollection('cubs'),
-    getCollection('scouts'),
-    getCollection('explorers'),
-  ]);
-
-  const sectionSubPages = [
-    ...cubs.filter(e => e.id !== 'join').map(e => ({ entry: e, section: 'cubs' as SectionSlug, page: `cubs/${e.id}` })),
-    ...scouts.filter(e => e.id !== 'join').map(e => ({ entry: e, section: 'scouts' as SectionSlug, page: `scouts/${e.id}` })),
-    ...explorers.filter(e => e.id !== 'join').map(e => ({ entry: e, section: 'explorers' as SectionSlug, page: `explorers/${e.id}` })),
-  ];
-
-  return [
-    ...pages.map(e => ({ params: { page: e.id }, props: { entry: e, sectionSlug: null as SectionSlug | null } })),
-    ...sectionSubPages.map(({ entry, section, page }) => ({
-      params: { page },
-      props: { entry, sectionSlug: section as SectionSlug | null },
-    })),
-  ];
+  const pages = await getCollection('pages');
+  return pages.map(e => ({
+    params: { page: e.id },
+    props: {
+      entry: e,
+      sectionSlug: (e.data.section !== 'main' ? e.data.section : null) as SectionSlug | null,
+    },
+  }));
 }
 
 const { entry, sectionSlug } = Astro.props;
